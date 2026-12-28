@@ -277,7 +277,7 @@ export const courses = [
       ],
       objectifs: [
         "Distinguer heures supplémentaires et complémentaires",
-        "Connaêtre les majorations légales et les plafonds",
+        "Connaître les majorations légales et les plafonds",
         "Savoir calculer la rémunération selon la situation (temps plein / partiel)",
         "Identifier les exonérations et contrôles associés"
       ],
@@ -466,7 +466,7 @@ export const courses = [
       objectifs: [
         "Comprendre le mécanisme IJSS + maintien de salaire",
         "Calculer le SJB et l’IJSS",
-        "Connaêtre les carences et conditions d’ancienneté",
+        "Connaître les carences et conditions d’ancienneté",
         "Traiter correctement l’absence sur le bulletin et en DSN"
       ],
       values: {
@@ -1272,6 +1272,67 @@ export const courses = [
         "Ne pas archiver les documents"
       ],
       exercice: "Liste les éléments d’une checklist de sortie et explique pourquoi la comparaison dixième/maintien est indispensable."
+    }
+  },
+  {
+    id: "22",
+    slug: "outils-numeriques",
+    title: "22 — Outils numériques et logiciels de paie",
+    level: "Expérimenté",
+    duration: "45 min",
+    status: "À valider",
+    description: "Logiciels de paie, paramétrage et contrôles DSN.",
+    content: {
+      pourquoi: "Les logiciels de paie automatisent les calculs, génèrent les bulletins et produisent les DSN. Ils existent pour sécuriser et gagner en productivité, tout en nécessitant un paramétrage et des contrôles humains.",
+      pourquoiChange: "Les logiciels doivent intégrer les évolutions annuelles (PASS, taux, normes DSN CT2027, modèle de bulletin 2027). Les éditeurs publient des mises à jour régulières.",
+      roleBulletin: "Le logiciel produit le bulletin conforme au modèle obligatoire et alimente la DSN. Les paramètres (taux, plafonds, règles) déterminent le résultat.",
+      apparition: "Bulletins générés, fichiers DSN, CRM de retour, états de contrôle.",
+      formules: [
+        {
+          cas: "Paramétrage clé",
+          formule: "Mise à jour des taux, plafonds (PMSS 4 075 €), règles RGDU, net social 2027",
+          note: "Vérifier après chaque mise à jour éditeur."
+        },
+        {
+          cas: "Contrôle DSN",
+          formule: "Utiliser les outils de contrôle (DSNLint ou équivalent) avant dépôt",
+          note: "Détecter les anomalies avant transmission."
+        },
+        {
+          cas: "Modèle de bulletin 2027",
+          formule: "Respect du nouveau modèle officiel obligatoire",
+          note: "Les logiciels l’appliquent automatiquement dans la plupart des cas."
+        }
+      ],
+      objectifs: [
+        "Comprendre le rôle et les limites des logiciels de paie",
+        "Savoir paramétrer et vérifier les évolutions 2027",
+        "Utiliser les outils de contrôle DSN",
+        "Maintenir une vigilance humaine sur les calculs"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Mises à jour logicielles pour 2027",
+        source: "Éditeurs + cahier technique DSN",
+        others: "Contrôles DSNLint ou équivalent • Modèle bulletin 2027"
+      },
+      warning: "Le logiciel n’est pas infaillible. Toujours contrôler les paramètres après mise à jour et analyser les CRM. La responsabilité reste celle de l’employeur.",
+      cas: "Après mise à jour du logiciel pour 2027, vérifier que le PMSS est bien à 4 075 € et que le net social intègre les parts patronales.",
+      controles: [
+        "Paramètres à jour (taux, plafonds)",
+        "Contrôle DSN avant dépôt",
+        "Cohérence bulletins / DSN",
+        "Analyse des CRM",
+        "Archivage des preuves de paramétrage"
+      ],
+      erreurs: [
+        "Faire confiance aveuglément au logiciel",
+        "Oublier de vérifier après mise à jour",
+        "Ignorer les CRM",
+        "Ne pas tester les cas particuliers (prorata, absences)"
+      ],
+      exercice: "Liste trois points à vérifier dans ton logiciel après la mise à jour 2027, et explique pourquoi."
     }
   }
 ];
