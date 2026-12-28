@@ -526,7 +526,7 @@ export const courses = [
       ],
       objectifs: [
         "Comprendre le rôle et la structure de la DSN",
-        "Connaêtre les principaux blocs et la logique déclarative",
+        "Connaître les principaux blocs et la logique déclarative",
         "Savoir contrôler une DSN et analyser les CRM",
         "Anticiper les évolutions de norme (CT2027)"
       ],
@@ -858,6 +858,67 @@ export const courses = [
         "Corriger uniquement en agrégé sans nominatif"
       ],
       exercice: "Une erreur de cotisation est détectée en février sur la paie de décembre. Explique comment tu la régularises (bulletin et DSN)."
+    }
+  },
+  {
+    id: "15",
+    slug: "administration-personnel",
+    title: "15 — Administration du personnel",
+    level: "Expérimenté",
+    duration: "50 min",
+    status: "À valider",
+    description: "Contrats, avenants, DPAE et formalités d’embauche.",
+    content: {
+      pourquoi: "L’administration du personnel structure la relation contractuelle et garantit le respect des obligations légales dès l’embauche. Elle permet de sécuriser les données qui alimentent la paie (contrat, temps de travail, rémunération, etc.).",
+      pourquoiChange: "Les formalités évoluent (DPAE dématérialisée, informations à remettre au salarié, mentions obligatoires). Les types de contrats et avenants s’adaptent aux réformes du droit du travail.",
+      roleBulletin: "Les éléments du contrat (salaire de base, durée du travail, classification) déterminent directement les lignes de rémunération et les proratisations sur le bulletin.",
+      apparition: "Les données contractuelles alimentent le bulletin (taux horaire, forfait, classification). Les avenants modifient ces éléments en cours de contrat.",
+      formules: [
+        {
+          cas: "DPAE",
+          formule: "Déclaration préalable à l’embauche transmise à l’Urssaf avant l’embauche (au plus tôt 8 jours avant)",
+          note: "Obligatoire. Contient date, heure, nature et durée du contrat, période d’essai éventuelle."
+        },
+        {
+          cas: "Contrat de travail",
+          formule: "CDI, CDD ou contrat spécifique + mentions obligatoires (poste, rémunération, durée, etc.)",
+          note: "Écrit obligatoire dans de nombreux cas. Doit être remis au salarié."
+        },
+        {
+          cas: "Avenant",
+          formule: "Modification d’un élément essentiel du contrat (salaire, temps de travail, poste, etc.)",
+          note: "Doit être accepté par le salarié. Impact immédiat ou différé sur la paie."
+        }
+      ],
+      objectifs: [
+        "Maîtriser les formalités d’embauche (DPAE, contrat)",
+        "Distinguer les types de contrats et leurs impacts paie",
+        "Gérer les avenants et modifications contractuelles",
+        "Assurer la cohérence entre administration et paie"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Formalités et mentions selon Code du travail",
+        source: "Code du travail + Service-Public",
+        others: "DPAE avant embauche • Contrat écrit dans de nombreux cas • Avenants pour modifications"
+      },
+      warning: "La DPAE doit être faite avant l’embauche. Toute modification essentielle du contrat nécessite un avenant. Vérifier la cohérence des données transmises en DSN.",
+      cas: "Embauche en CDI le 1er du mois : DPAE transmise avant, contrat signé, données intégrées dans le logiciel de paie pour le premier bulletin.",
+      controles: [
+        "DPAE transmise dans les délais",
+        "Contrat signé et mentions complètes",
+        "Cohérence des données contrat / paie / DSN",
+        "Avenants correctement appliqués",
+        "Archivage des documents"
+      ],
+      erreurs: [
+        "Oublier la DPAE",
+        "Appliquer une modification sans avenant",
+        "Incohérence entre contrat et bulletin",
+        "Ne pas remettre les informations obligatoires au salarié"
+      ],
+      exercice: "Un salarié passe de 35 h à 28 h en cours de mois. Explique les formalités à effectuer et l’impact sur le bulletin."
     }
   }
 ];
