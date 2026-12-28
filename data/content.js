@@ -493,6 +493,67 @@ export const courses = [
       ],
       exercice: "Un salarié gagne 2 500 € brut/mois. Calcule son SJB approximatif et explique ce qu’il perçoit les 10 premiers jours d’un arrêt maladie ordinaire (avec 1 an d’ancienneté)."
     }
+  },
+  {
+    id: "09",
+    slug: "dsn-declarations",
+    title: "09 — DSN et déclarations",
+    level: "Expérimenté",
+    duration: "55 min",
+    status: "À valider",
+    description: "Déclaration Sociale Nominative, blocs principaux et contrôles.",
+    content: {
+      pourquoi: "La DSN (Déclaration Sociale Nominative) est le fichier unique qui regroupe toutes les données issues de la paie pour les transmettre aux organismes sociaux (Urssaf, France Travail, caisses de retraite, etc.). Elle existe pour simplifier et sécuriser les déclarations.",
+      pourquoiChange: "La norme DSN évolue chaque année (cahier technique CT2027 à partir de janvier 2027). Certaines rubriques disparaissent ou sont modifiées (ex. codes APE liés à la nouvelle nomenclature NAF 2025).",
+      roleBulletin: "La DSN n’apparaît pas directement sur le bulletin, mais elle est générée à partir des données de paie. Toute erreur sur le bulletin se répercute en DSN.",
+      apparition: "Fichier transmis mensuellement (et événementiellement pour les arrêts, sorties, etc.). Comptes rendus métiers (CRM) en retour pour signaler les anomalies.",
+      formules: [
+        {
+          cas: "DSN mensuelle",
+          formule: "Transmission des données de paie du mois (rémunérations, cotisations, absences, etc.)",
+          note: "Échéances selon effectif. Base de toutes les déclarations sociales."
+        },
+        {
+          cas: "DSN événementielle",
+          formule: "Déclaration spécifique pour les événements (arrêt de travail, reprise, fin de contrat, etc.)",
+          note: "Doit être cohérente avec la DSN mensuelle."
+        },
+        {
+          cas: "Contrôles",
+          formule: "Vérifier les CRM, la cohérence des blocs (S21.G00.xx) et les totaux",
+          note: "Le cahier technique CT2027 s’applique aux périodes à partir du 01/01/2027."
+        }
+      ],
+      objectifs: [
+        "Comprendre le rôle et la structure de la DSN",
+        "Connaître les principaux blocs et la logique déclarative",
+        "Savoir contrôler une DSN et analyser les CRM",
+        "Anticiper les évolutions de norme (CT2027)"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Norme CT2027 applicable dès janvier 2027",
+        source: "Cahier technique DSN + Net-Entreprises",
+        others: "DSN mensuelle + événementielle • CRM de retour"
+      },
+      warning: "La norme CT2027 s’applique aux périodes d’activité à partir du 1er janvier 2027. Vérifier les suppressions de rubriques (APEN/APET) et la cohérence des données transmises.",
+      cas: "Une DSN mensuelle de janvier 2027 doit respecter le cahier technique CT2027. Les codes APE ne sont plus déclarés de la même manière.",
+      controles: [
+        "Cohérence entre bulletin et DSN",
+        "Respect de la norme en vigueur (CT2027)",
+        "Analyse des CRM",
+        "Déclarations événementielles (arrêts, sorties)",
+        "Totaux et assiettes"
+      ],
+      erreurs: [
+        "Utiliser une ancienne norme",
+        "Ne pas déclarer un événement (arrêt, sortie)",
+        "Ignorer les CRM",
+        "Incohérence entre données de paie et DSN"
+      ],
+      exercice: "Explique la différence entre DSN mensuelle et DSN événementielle, et cite une évolution importante de la norme CT2027."
+    }
   }
 ];
 
