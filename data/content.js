@@ -526,7 +526,7 @@ export const courses = [
       ],
       objectifs: [
         "Comprendre le rôle et la structure de la DSN",
-        "Connaître les principaux blocs et la logique déclarative",
+        "Connaêtre les principaux blocs et la logique déclarative",
         "Savoir contrôler une DSN et analyser les CRM",
         "Anticiper les évolutions de norme (CT2027)"
       ],
@@ -797,6 +797,67 @@ export const courses = [
         "Confondre exonération sociale et fiscale"
       ],
       exercice: "Explique la différence entre exonération sociale et réintégration sociale pour une prévoyance, et pourquoi le net social change en 2027."
+    }
+  },
+  {
+    id: "14",
+    slug: "controles-regularisations",
+    title: "14 — Contrôles et régularisations de paie",
+    level: "Expérimenté",
+    duration: "55 min",
+    status: "À valider",
+    description: "Contrôles pré-clôture, erreurs courantes et régularisations DSN.",
+    content: {
+      pourquoi: "Les contrôles et régularisations existent pour garantir l’exactitude des bulletins et des déclarations. Une erreur non corrigée peut entraîner des redressements Urssaf, des litiges salariés et des anomalies DSN.",
+      pourquoiChange: "Les méthodes de correction évoluent avec la norme DSN (annule et remplace avant échéance, régularisation après). Les contrôles s’adaptent aux nouvelles règles (RGDU, net social 2027, etc.).",
+      roleBulletin: "Un bulletin rectificatif ou une ligne de régularisation apparaît pour corriger une erreur passée. Cela impacte le net, les cotisations et le prélèvement à la source.",
+      apparition: "Ligne de régularisation sur le bulletin. En DSN : bloc de régularisation rattaché à la période d’origine (ou annule et remplace).",
+      formules: [
+        {
+          cas: "Avant échéance DSN",
+          formule: "DSN « annule et remplace » (jusqu’à minuit la veille de l’échéance)",
+          note: "Remplace entièrement la déclaration erronée."
+        },
+        {
+          cas: "Après échéance",
+          formule: "Régularisation dans la DSN suivante, rattachée au mois d’origine",
+          note: "On applique les taux et plafonds de la période d’origine. Différentiel ou annulation + redéclaration."
+        },
+        {
+          cas: "Contrôles pré-clôture",
+          formule: "Comparaison N / N-1 + vérification assiettes, plafonds, absences, taux, PAS",
+          note: "Liste de contrôles systématiques avant validation."
+        }
+      ],
+      objectifs: [
+        "Mettre en place des contrôles pré-clôture efficaces",
+        "Identifier les erreurs courantes",
+        "Maîtriser les méthodes de régularisation DSN",
+        "Corriger correctement bulletin et déclaration"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Méthodes de correction selon norme DSN",
+        source: "Cahier technique DSN + bonnes pratiques Urssaf",
+        others: "Annule et remplace avant échéance • Régularisation après"
+      },
+      warning: "Toujours rattacher la régularisation à la période d’origine et utiliser les paramètres de cette période. Vérifier la cohérence entre bulletin rectificatif et DSN.",
+      cas: "Erreur d’assiette en janvier corrigée en mars : régularisation en DSN de mars rattachée à janvier, avec les taux et PMSS de janvier.",
+      controles: [
+        "Comparaison bulletins N / N-1",
+        "Assiettes et plafonds corrects",
+        "Absences et maintien bien traités",
+        "Taux à jour",
+        "Cohérence DSN / CRM"
+      ],
+      erreurs: [
+        "Régulariser avec les paramètres du mois courant au lieu de la période d’origine",
+        "Oublier le bulletin rectificatif",
+        "Ne pas analyser les CRM",
+        "Corriger uniquement en agrégé sans nominatif"
+      ],
+      exercice: "Une erreur de cotisation est détectée en février sur la paie de décembre. Explique comment tu la régularises (bulletin et DSN)."
     }
   }
 ];
