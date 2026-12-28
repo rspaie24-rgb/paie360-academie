@@ -1,1 +1,514 @@
-PLACEHOLDER - WILL BE FIXED IF NEEDED
+export const courses = [
+  {
+    id: "01",
+    slug: "parametres-2027",
+    title: "01 — Paramètres 2027",
+    level: "Débutant",
+    duration: "30 min",
+    status: "À valider",
+    description: "PASS, PMSS et notions de base. Valeurs 2027 annoncées.",
+    content: {
+      pourquoi: "Le PASS (Plafond Annuel de la Sécurité Sociale) et le PMSS (Plafond Mensuel) existent pour limiter l’assiette de certaines cotisations sociales, principalement les cotisations d’assurance vieillesse de base. Ils servent aussi de référence pour d’autres calculs (certaines contributions, droits sociaux, etc.).",
+      pourquoiChange: "Le montant change chaque année parce qu’il est revalorisé en fonction de l’évolution du salaire moyen par tête (SMPT), conformément à l’article D. 242-17 du code de la sécurité sociale. L’objectif est d’adapter le plafond à l’évolution des salaires. Pour 2027, l’augmentation annoncée est de +1,74 %.",
+      roleBulletin: "Le PASS/PMSS n’apparaît généralement pas comme une ligne isolée sur le bulletin. Il influence directement le calcul des cotisations plafonnées (ex. : vieillesse plafonnée). C’est lui qui détermine la partie de la rémunération soumise ou non à certaines cotisations.",
+      apparition: "Sur le bulletin, son effet se voit dans les lignes de cotisations (assiette plafonnée vs déplafonnée). Il est aussi utilisé pour les proratisations en cas d’entrée/sortie, temps partiel ou absences.",
+      formules: [
+        {
+          cas: "Entrée ou sortie en cours de mois",
+          formule: "PMSS × (nombre de jours calendaires de présence / nombre de jours du mois)",
+          note: "Jours calendaires (samedis, dimanches et fériés compris). Source : BOSS Assiette générale § 700 et 750 + CSS art. R. 242-2."
+        },
+        {
+          cas: "Temps partiel",
+          formule: "PMSS × (durée contractuelle + heures complémentaires) / durée légale (151,67 h) ou conventionnelle si inférieure",
+          note: "Facultatif : l’employeur et le salarié peuvent renoncer à la proratisation et cotiser sur le PMSS plein (BOSS § 760)."
+        },
+        {
+          cas: "Absence non rémunérée",
+          formule: "PMSS × (nombre de jours rémunérés / nombre de jours calendaires du mois)",
+          note: "Les absences non rémunérées (congé sans solde, absence injustifiée, etc.) réduisent le plafond. Les absences avec maintien de salaire ou IJ soumises à cotisations ne le réduisent généralement pas."
+        },
+        {
+          cas: "Combinaison (ex. temps partiel + entrée/sortie)",
+          formule: "Appliquer successivement les coefficients (temps partiel puis prorata calendaire, ou selon le logiciel)",
+          note: "Exemple : 80 % + 12 jours de présence sur 31 → PMSS × 0,8 × 12/31."
+        }
+      ],
+      objectifs: [
+        "Comprendre pourquoi le PASS et le PMSS existent",
+        "Savoir pourquoi et comment ils évoluent chaque année",
+        "Identifier leur rôle concret sur le bulletin de paie",
+        "Maîtriser les différents modes de calcul selon la situation (contrat, présence, absences, temps partiel)"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "+1,74 %",
+        source: "Communiqué du 16/10/2026",
+        others: "Trimestriel : 12 225 € • Quinzaine : 2 038 € • Hebdomadaire : 940 € • Journalier : 224 € • Horaire : 30 €"
+      },
+      warning: "Un arrêté fixant le niveau du plafond sera publié avant la fin de l’année 2026. Ne pas appliquer en production avant confirmation et archivage de l’arrêté. Le chapitre BOSS sera mis à jour au 01/01/2027.",
+      cas: "Une rémunération de 4 500 € dépasse le PMSS annoncé de 425 €. Avant de conclure sur l’assiette plafonnée, il faut vérifier : la période exacte travaillée, le temps de travail contractuel, les absences éventuelles et s’il y a d’autres contrats.",
+      controles: [
+        "Date de publication de l’arrêté",
+        "Période exacte (entrée/sortie)",
+        "Durée du travail (temps plein / partiel)",
+        "Nature et durée des absences",
+        "Cumul éventuel avec d’autres contrats"
+      ],
+      erreurs: [
+        "Appliquer le PMSS plein sans proratisation",
+        "Utiliser un plafond non confirmé par arrêté",
+        "Oublier l’impact du temps partiel ou des absences"
+      ],
+      exercice: "Un salarié entre le 15 du mois, travaille à 80 % et a 2 jours d’absence. Explique comment tu détermines le plafond à appliquer pour les cotisations plafonnées."
+    }
+  },
+  {
+    id: "02",
+    slug: "cotisations-sociales",
+    title: "02 — Cotisations sociales",
+    level: "Débutant",
+    duration: "45 min",
+    status: "À valider",
+    description: "Assiettes, taux, cotisations salariales et patronales.",
+    content: {
+      pourquoi: "Les cotisations sociales financent la protection sociale : assurance maladie, retraite de base, allocations familiales, chômage, etc. Elles sont prélevées sur le salaire (part salariale) et à la charge de l’employeur (part patronale). Elles permettent de mutualiser les risques et d’assurer des prestations.",
+      pourquoiChange: "Les taux changent pour plusieurs raisons : lois de financement de la Sécurité sociale (LFSS), décrets, réformes (ex. suppression des taux réduits maladie/famille en 2026), évolution des besoins de financement, ou ajustements liés au SMIC/PASS. Certains taux sont stables, d’autres évoluent annuellement ou en cours d’année.",
+      roleBulletin: "Les cotisations apparaissent en lignes distinctes sur le bulletin (salariales déduites du brut pour obtenir le net, patronales non visibles par le salarié mais déclarées). Elles se divisent en plafonnées (limitées au PMSS) et déplafonnées (sur la totalité).",
+      apparition: "Bloc cotisations salariales (vieillesse plafonnée 6,90 %, déplafonnée 0,40 %, CSG/CRDS, etc.) et bloc patronales. L’assiette est le brut (ou brut abattu pour CSG/CRDS). Le résultat influence le net à payer et le coût employeur.",
+      formules: [
+        {
+          cas: "Vieillesse plafonnée (2027)",
+          formule: "Assiette plafonnée (min(brut, PMSS proratisé)) × 6,90 % (salarié) + 8,55 % (employeur)",
+          note: "Taux total 15,45 %. Limité au PMSS (4 075 € annoncé). Source : LégiSocial / Urssaf."
+        },
+        {
+          cas: "Vieillesse déplafonnée",
+          formule: "Brut total × 0,40 % (salarié) + 2,11 % (employeur)",
+          note: "Sur la totalité de la rémunération."
+        },
+        {
+          cas: "CSG / CRDS",
+          formule: "(Brut × 98,25 % dans la limite de 4 PASS) × 9,70 % (dont 6,80 % déductible + 2,40 % non déductible + 0,50 % CRDS)",
+          note: "Abattement de 1,75 % sur l’assiette dans la limite de 4 PASS."
+        },
+        {
+          cas: "Maladie / Allocations familiales (employeur)",
+          formule: "Brut total × 13 % (maladie) ou 5,25 % (allocations familiales)",
+          note: "Taux plein depuis 2026 (fin des taux réduits absorbés par la RGDU)."
+        }
+      ],
+      objectifs: [
+        "Comprendre le rôle des cotisations sociales dans le financement de la protection sociale",
+        "Distinguer cotisations salariales et patronales, plafonnées et déplafonnées",
+        "Savoir pourquoi et comment les taux évoluent",
+        "Maîtriser le calcul selon l’assiette et la situation du salarié"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Taux principaux stables ou en évolution selon LFSS",
+        source: "LégiSocial / Urssaf (données 2027)",
+        others: "Vieillesse plafonnée : 6,90 % sal. / 8,55 % pat. • Déplafonnée : 0,40 % / 2,11 % • CSG/CRDS : 9,70 %"
+      },
+      warning: "Les taux 2027 sont basés sur les sources disponibles au 28/12/2026. Vérifier la publication officielle de la LFSS 2027 et les barèmes Urssaf avant application. Toujours contrôler le logiciel de paie.",
+      cas: "Un salarié à 3 500 € brut (sous PMSS) : vieillesse plafonnée calculée sur 3 500 €. S’il gagne 5 000 €, l’assiette plafonnée est limitée au PMSS proratisé.",
+      controles: [
+        "Assiette correcte (brut, prorata PMSS, abattement CSG)",
+        "Taux en vigueur pour la période",
+        "Distinction plafonné / déplafonné",
+        "Application de la RGDU le cas échéant",
+        "Cohérence avec la DSN"
+      ],
+      erreurs: [
+        "Appliquer un taux réduit maladie/famille après 2025",
+        "Oublier le plafond sur les cotisations plafonnées",
+        "Mal calculer l’assiette CSG (abattement 1,75 %)",
+        "Confondre part salariale et patronale"
+      ],
+      exercice: "Calcule les cotisations vieillesse plafonnée et déplafonnée pour un salarié à 4 500 € brut en mois complet (PMSS 4 075 €)."
+    }
+  },
+  {
+    id: "03",
+    slug: "rgdu",
+    title: "03 — RGDU",
+    level: "Débutant",
+    duration: "40 min",
+    status: "À valider",
+    description: "Réduction générale dégressive unique.",
+    content: {
+      pourquoi: "La RGDU (Réduction Générale Dégressive Unique) est un allègement de cotisations patronales destiné à réduire le coût du travail pour les bas et moyens salaires. Elle remplace depuis 2026 l’ancienne réduction Fillon et absorbe les anciens taux réduits maladie et allocations familiales.",
+      pourquoiChange: "Elle évolue avec les réformes (LFSS, décrets) pour adapter le niveau d’allègement, le seuil de sortie (passé à 3 SMIC), le SMIC de référence (gelé en 2026), et les paramètres Tmin/Tdelta. Des ajustements sont prévus pour 2027 (notamment pour certaines branches).",
+      roleBulletin: "La RGDU n’apparaît pas comme une ligne de cotisation positive, mais comme une réduction (allègement) des cotisations patronales. Elle diminue le coût employeur et est déclarée en DSN.",
+      apparition: "Elle se traduit par un montant d’allègement calculé sur l’année (ou le mois avec régularisation), visible dans les états de charges ou la DSN, et non directement sur le bulletin du salarié.",
+      formules: [
+        {
+          cas: "Coefficient de réduction",
+          formule: "C = Tmin + (Tdelta × [½ × (3 × SMIC annuel de référence / RAB − 1)] ^1,75)",
+          note: "Arrondi à 4 décimales. Tmin = 0,0200. Tdelta = 0,3781 (<50 sal.) ou 0,3821 (≥50). Max au SMIC : ~0,3981 / 0,4021. Nul à partir de 3 SMIC."
+        },
+        {
+          cas: "Montant de la réduction",
+          formule: "Réduction = Rémunération annuelle brute soumise à cotisations × Coefficient",
+          note: "Calculé sur l’année, avec régularisation. SMIC de référence gelé en 2026 (12,02 €/h au 1er janvier)."
+        }
+      ],
+      objectifs: [
+        "Comprendre le rôle de la RGDU comme allègement du coût du travail",
+        "Connaître le principe dégressif jusqu’à 3 SMIC",
+        "Savoir calculer ou vérifier le coefficient",
+        "Identifier les situations de proratisation et les contrôles"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Seuil de sortie à 3 SMIC",
+        source: "BOSS / économie.gouv.fr / décrets 2026",
+        others: "Tmin 0,0200 • Tdelta 0,3781 ou 0,3821 • Exposant 1,75"
+      },
+      warning: "Paramètres 2026 gelés sur le SMIC du 1er janvier. Pour 2027, vérifier les décrets et arrêtés (notamment branches sous SMIC). Toujours contrôler le calcul du logiciel.",
+      cas: "Un salarié à 2 000 € brut mensuel (sous 3 SMIC) bénéficie d’un coefficient dégressif. Au SMIC, coefficient maximal. À 3 SMIC ou plus, coefficient = 0.",
+      controles: [
+        "SMIC de référence correct (gelé ou actualisé selon année)",
+        "RAB annuelle exacte (avec prorata absences/entrée/sortie)",
+        "Effectif pour choisir Tdelta",
+        "Régularisation annuelle",
+        "Déclaration DSN"
+      ],
+      erreurs: [
+        "Utiliser le SMIC courant au lieu du SMIC de référence",
+        "Oublier la régularisation annuelle",
+        "Appliquer au-delà de 3 SMIC",
+        "Mal proratiser en cas d’absence ou de temps partiel"
+      ],
+      exercice: "Explique pourquoi le coefficient est maximal au SMIC et devient nul à 3 SMIC, et cite la formule simplifiée."
+    }
+  },
+  {
+    id: "04",
+    slug: "brut-au-net",
+    title: "04 — Du brut au net",
+    level: "Débutant",
+    duration: "35 min",
+    status: "À valider",
+    description: "Brut, net à payer, net imposable, montant net social.",
+    content: {
+      pourquoi: "Passer du salaire brut au net permet de déterminer ce que le salarié reçoit réellement (net à payer), ce qui est soumis à l’impôt (net imposable) et ce qui sert de base à certaines prestations sociales (montant net social). Ces notions existent pour clarifier les prélèvements et les droits.",
+      pourquoiChange: "Les définitions et modes de calcul évoluent avec les réformes (ex. montant net social qui intègre les contributions patronales de santé/prévoyance à partir de 2027 – décret n° 2026-1129). Les taux de cotisations et le PMSS changent aussi chaque année.",
+      roleBulletin: "Le bulletin affiche clairement : salaire brut, total des cotisations salariales, montant net social, net imposable, net à payer avant impôt, et net à payer après prélèvement à la source.",
+      apparition: "Bloc en bas du bulletin (ou zones dédiées dans le modèle rénové obligatoire en 2027). Le net social est particulièrement important pour le RSA et la prime d’activité.",
+      formules: [
+        {
+          cas: "Net à payer avant impôt",
+          formule: "Brut − cotisations salariales obligatoires (vieillesse, retraite complémentaire, CSG/CRDS, etc.) − cotisations salariales facultatives (mutuelle, prévoyance…)",
+          note: "C’est le montant versé au salarié avant prélèvement à la source."
+        },
+        {
+          cas: "Montant net social (à partir de 2027)",
+          formule: "Brut − cotisations et contributions sociales salariales obligatoires + contributions patronales de complémentaire santé, prévoyance et retraite supplémentaire",
+          note: "Changement majeur au 01/01/2027 (décret n° 2026-1129). Sert de base au RSA et à la prime d’activité. Ne modifie pas le net versé."
+        },
+        {
+          cas: "Net imposable",
+          formule: "Net à payer avant impôt + CSG non déductible + CRDS",
+          note: "Base du prélèvement à la source et de la déclaration de revenus."
+        }
+      ],
+      objectifs: [
+        "Distinguer clairement brut, net à payer, net imposable et montant net social",
+        "Comprendre l’impact du changement 2027 sur le net social",
+        "Savoir lire ces montants sur le bulletin",
+        "Calculer ou vérifier les principaux nets selon la situation"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Net social inclut parts patronales santé/prévoyance dès 2027",
+        source: "Décret n° 2026-1129 du 02/12/2026 + sources BOSS",
+        others: "Taux cotisations salariales approximatif ~20-23 % selon situation"
+      },
+      warning: "À partir des rémunérations versées en janvier 2027, le montant net social augmente (inclusion des contributions patronales) sans changer le net versé. Informer les salariés concernés (impact possible sur RSA/prime d’activité).",
+      cas: "Un salarié à 2 500 € brut. Après cotisations salariales, net à payer avant impôt ≈ 1 980 €. En 2027, le net social sera légèrement supérieur à ce net si l’employeur verse une mutuelle/prévoyance.",
+      controles: [
+        "Cohérence entre brut, cotisations et nets",
+        "Application correcte de la nouvelle règle net social 2027",
+        "Distinction net imposable / net à payer",
+        "Prélèvement à la source bien calculé"
+      ],
+      erreurs: [
+        "Confondre net social et net à payer",
+        "Oublier d’intégrer les contributions patronales dans le net social à partir de 2027",
+        "Mal calculer le net imposable (CSG non déductible + CRDS)"
+      ],
+      exercice: "Explique la différence entre net à payer et montant net social à partir de 2027, et pourquoi le net social peut être plus élevé que le net versé."
+    }
+  },
+  {
+    id: "05",
+    slug: "temps-de-travail",
+    title: "05 — Temps de travail",
+    level: "Débutant",
+    duration: "30 min",
+    status: "À valider",
+    description: "Heures supplémentaires, complémentaires et temps partiel.",
+    content: {
+      pourquoi: "Les heures supplémentaires (temps plein) et complémentaires (temps partiel) existent pour rémunérer le travail effectué au-delà de la durée contractuelle ou légale. Elles permettent d’adapter la charge de travail tout en protégeant le salarié (majoration) et en limitant les abus.",
+      pourquoiChange: "Les taux de majoration, plafonds d’heures, exonérations fiscales et sociales évoluent via le Code du travail, les accords de branche/entreprise, et les lois de finances (ex. plafond d’exonération d’impôt des heures supplémentaires/complémentaires).",
+      roleBulletin: "Elles apparaissent en lignes distinctes sur le bulletin (heures normales, heures majorées 10 %, 25 %, 50 %, etc.), avec l’impact sur le brut, les cotisations et le net.",
+      apparition: "Bloc heures / rémunération, souvent avec mention des majorations. Elles influencent le brut total, le net et peuvent ouvrir droit à des exonérations.",
+      formules: [
+        {
+          cas: "Heures supplémentaires (temps plein)",
+          formule: "Heures au-delà de 35 h/semaine (ou durée conventionnelle) × taux horaire × majoration (généralement +25 % de 36 à 43 h, +50 % au-delà)",
+          note: "Taux légaux par défaut. Peuvent être modifiés par accord. Contrepartie en repos possible."
+        },
+        {
+          cas: "Heures complémentaires (temps partiel)",
+          formule: "Heures au-delà du contrat × taux horaire × majoration (10 % jusqu’au 1/10e de la durée contractuelle, puis 25 % jusqu’au 1/3e si accord)",
+          note: "Plafond légal : 1/10e sans accord, jusqu’à 1/3 avec accord. Ne pas atteindre la durée légale (requalification)."
+        },
+        {
+          cas: "Salaire à temps partiel",
+          formule: "Salaire temps plein × (durée contractuelle / durée légale ou conventionnelle)",
+          note: "Ou taux horaire × heures contractuelles. SMIC proratisé."
+        }
+      ],
+      objectifs: [
+        "Distinguer heures supplémentaires et complémentaires",
+        "Connaître les majorations légales et les plafonds",
+        "Savoir calculer la rémunération selon la situation (temps plein / partiel)",
+        "Identifier les exonérations et contrôles associés"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Majorations et exonérations selon textes en vigueur",
+        source: "Code du travail + accords de branche / BOSS",
+        others: "HS : +25 % / +50 % • HC : +10 % / +25 % • Plafond exonération IR : 7 500 € (sous réserve évolutions)"
+      },
+      warning: "Vérifier les accords de branche/entreprise pour les taux et plafonds exacts. Attention au risque de requalification en temps plein si trop d’heures complémentaires. Contrôler les exonérations sociales et fiscales.",
+      cas: "Un temps partiel à 24 h/semaine. 2 heures complémentaires sont majorées à 10 %. Au-delà du dixième, passage à 25 % (dans la limite autorisée).",
+      controles: [
+        "Durée contractuelle et heures réellement effectuées",
+        "Application des bonnes majorations",
+        "Respect des plafonds (complémentaires)",
+        "Exonérations correctement appliquées",
+        "Cohérence avec la DSN"
+      ],
+      erreurs: [
+        "Confondre heures supplémentaires et complémentaires",
+        "Appliquer une majoration incorrecte",
+        "Dépasser le plafond d’heures complémentaires sans accord",
+        "Oublier l’impact sur les cotisations et l’exonération"
+      ],
+      exercice: "Un salarié à temps partiel (20 h/semaine) effectue 3 heures complémentaires dans le mois. Explique le calcul de la majoration et le plafond applicable."
+    }
+  },
+  {
+    id: "06",
+    slug: "conges-payes",
+    title: "06 — Congés payés",
+    level: "Débutant",
+    duration: "40 min",
+    status: "À valider",
+    description: "Acquisition, indemnité (dixième / maintien) et report.",
+    content: {
+      pourquoi: "Les congés payés existent pour permettre au salarié de se reposer tout en maintenant sa rémunération. C’est un droit fondamental (2,5 jours ouvrables par mois de travail effectif, soit 30 jours par an).",
+      pourquoiChange: "Les règles d’acquisition, de prise et d’indemnisation sont stables dans le Code du travail, mais peuvent être améliorées par les conventions collectives ou accords d’entreprise (jours supplémentaires, périodes de référence différentes, etc.).",
+      roleBulletin: "L’indemnité de congés payés apparaît comme une ligne de rémunération pendant les périodes de congés. Elle remplace le salaire habituel et est soumise à cotisations.",
+      apparition: "Ligne spécifique « Indemnité de congés payés » ou « Congés payés » dans le bloc rémunération, avec impact sur le brut, les cotisations et le net.",
+      formules: [
+        {
+          cas: "Acquisition",
+          formule: "2,5 jours ouvrables par mois de travail effectif (ou période assimilée)",
+          note: "30 jours ouvrables pour une année complète. Arrondi au supérieur si fraction. Dès le 1er jour."
+        },
+        {
+          cas: "Règle du dixième",
+          formule: "Indemnité = (Rémunération brute de la période de référence ÷ 10) × (jours pris / jours acquis)",
+          note: "Période de référence classique : 1er juin N-1 au 31 mai N. Inclut salaire de base, primes régulières, HS, etc."
+        },
+        {
+          cas: "Maintien de salaire",
+          formule: "Indemnité = Salaire que le salarié aurait perçu s’il avait travaillé pendant les jours de congés",
+          note: "Comparaison obligatoire : on verse le montant le plus favorable entre dixième et maintien."
+        },
+        {
+          cas: "Indemnité compensatrice (sortie)",
+          formule: "Même calcul que l’indemnité de congés (dixième ou maintien le plus favorable) pour les jours acquis non pris",
+          note: "Due quel que soit le motif de rupture."
+        }
+      ],
+      objectifs: [
+        "Comprendre le droit aux congés payés et l’acquisition",
+        "Maîtriser le calcul de l’indemnité (comparaison dixième / maintien)",
+        "Savoir distinguer jours ouvrables et ouvrés",
+        "Gérer le report et l’indemnité compensatrice en fin de contrat"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Règles légales stables, améliorations conventionnelles possibles",
+        source: "Code du travail L3141 et suivants + Service-Public",
+        others: "2,5 jours ouvrables / mois • 30 jours / an • Comparaison dixième vs maintien"
+      },
+      warning: "Toujours comparer les deux méthodes (dixième et maintien) et retenir la plus favorable. Attention à la période de référence et aux éléments inclus dans la base. Les congés non pris doivent être reportés ou indemnisés selon les règles.",
+      cas: "Un salarié a acquis 30 jours et prend 12 jours. On calcule le dixième et le maintien, puis on verse le plus élevé.",
+      controles: [
+        "Acquisition correcte (2,5 jours / mois effectif)",
+        "Comparaison dixième vs maintien",
+        "Période de référence respectée",
+        "Éléments inclus dans la base de calcul",
+        "Indemnité compensatrice en cas de sortie"
+      ],
+      erreurs: [
+        "Ne pas comparer les deux méthodes",
+        "Oublier des éléments dans la base du dixième",
+        "Confondre jours ouvrables et ouvrés",
+        "Ne pas indemniser les congés non pris à la sortie"
+      ],
+      exercice: "Un salarié a perçu 24 000 € bruts sur la période de référence et a acquis 30 jours. Il prend 12 jours. Explique comment calculer l’indemnité selon les deux méthodes et laquelle retenir."
+    }
+  },
+  {
+    id: "07",
+    slug: "fin-de-contrat",
+    title: "07 — Fin de contrat / Sortie",
+    level: "Débutant",
+    duration: "45 min",
+    status: "À valider",
+    description: "ICCP, documents de sortie, FCTU et DSN.",
+    content: {
+      pourquoi: "La fin de contrat nécessite de solder tous les droits du salarié (congés non pris, salaire du dernier mois, primes, etc.) et de lui remettre les documents officiels. L’ICCP (Indemnité Compensatrice de Congés Payés) existe pour indemniser les congés acquis mais non pris.",
+      pourquoiChange: "Les règles de calcul de l’ICCP sont stables (comparaison dixième / maintien). Les obligations documentaires évoluent (ex. attestation France Travail / document d’assurance chômage simplifié à partir de 2027).",
+      roleBulletin: "Le bulletin de sortie (solde de tout compte) reprend le dernier salaire, l’ICCP, les éventuelles indemnités de rupture, et les cotisations associées.",
+      apparition: "Ligne spécifique « Indemnité compensatrice de congés payés » ou « Solde de tout compte ». Documents séparés : certificat de travail, reçu pour solde de tout compte, attestation employeur / document d’assurance chômage.",
+      formules: [
+        {
+          cas: "ICCP – Règle du dixième",
+          formule: "ICCP = (Rémunération brute de la période de référence ÷ 10) × (jours non pris / jours acquis)",
+          note: "Même principe que l’indemnité de congés. Période de référence classique : 1er juin au 31 mai."
+        },
+        {
+          cas: "ICCP – Maintien de salaire",
+          formule: "ICCP = Salaire que le salarié aurait perçu s’il avait pris les jours restants",
+          note: "On compare les deux méthodes et on verse le montant le plus favorable."
+        },
+        {
+          cas: "Documents obligatoires",
+          formule: "Certificat de travail + Reçu pour solde de tout compte + Attestation employeur / document d’assurance chômage + Dernier bulletin",
+          note: "À remettre à la fin du contrat. Évolution 2027 : France Travail mettra le document d’assurance chômage à disposition directement (à partir de juillet 2027)."
+        }
+      ],
+      objectifs: [
+        "Calculer correctement l’ICCP (comparaison des deux méthodes)",
+        "Connaître les documents de fin de contrat obligatoires",
+        "Comprendre le rôle de la DSN / FCTU en sortie",
+        "Éviter les erreurs courantes sur le solde de tout compte"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Règles ICCP stables • Évolutions documentaires 2027",
+        source: "Code du travail + Service-Public + décrets 2026",
+        others: "ICCP : dixième vs maintien le plus favorable • Documents de sortie obligatoires"
+      },
+      warning: "Toujours comparer dixième et maintien pour l’ICCP. Attention aux évolutions 2027 sur l’attestation employeur (document d’assurance chômage). Vérifier la cohérence avec la DSN de fin de contrat.",
+      cas: "Un salarié sort avec 10 jours de congés non pris. On calcule le dixième et le maintien, puis on verse le plus élevé sur le bulletin de sortie.",
+      controles: [
+        "Calcul ICCP (deux méthodes comparées)",
+        "Documents remis (certificat, solde de tout compte, attestation)",
+        "DSN de fin de contrat correcte",
+        "Cohérence des sommes versées",
+        "Respect des délais de remise"
+      ],
+      erreurs: [
+        "Ne pas comparer les deux méthodes pour l’ICCP",
+        "Oublier un document obligatoire",
+        "Mal déclarer la fin de contrat en DSN",
+        "Confondre ICCP et indemnité de rupture"
+      ],
+      exercice: "Un salarié a acquis 15 jours de congés et en a pris 5. Explique comment calculer son ICCP et quels documents tu dois lui remettre."
+    }
+  },
+  {
+    id: "08",
+    slug: "absences-maladie",
+    title: "08 — Absences et maladie",
+    level: "Expérimenté",
+    duration: "50 min",
+    status: "À valider",
+    description: "Arrêt maladie, IJSS, maintien de salaire et carence.",
+    content: {
+      pourquoi: "Les absences pour maladie protègent le salarié en lui garantissant un revenu de remplacement (indemnités journalières de la Sécurité sociale + éventuel maintien de salaire employeur). Elles existent pour limiter la perte de revenus en cas d’incapacité temporaire.",
+      pourquoiChange: "Les règles évoluent avec les plafonds des IJSS (liés au SMIC), les durées de carence, les conditions d’ancienneté pour le maintien légal, et les améliorations conventionnelles (maintien à 100 %, subrogation, etc.).",
+      roleBulletin: "Le bulletin distingue les jours travaillés, les jours d’absence non rémunérés, les IJSS (souvent en subrogation) et le complément employeur (maintien). Cela impacte le brut, les cotisations et le net.",
+      apparition: "Lignes d’absence, indemnités journalières, maintien de salaire ou complément. En cas de subrogation, les IJSS sont versées à l’employeur et apparaissent sur le bulletin.",
+      formules: [
+        {
+          cas: "Salaire journalier de base (SJB)",
+          formule: "SJB = (Salaire M-1 plafonné + M-2 + M-3) ÷ 91,25",
+          note: "Plafonné à 1,4 SMIC par mois. Base du calcul des IJSS."
+        },
+        {
+          cas: "Indemnité journalière (IJSS)",
+          formule: "IJSS = SJB × 50 % (maladie ordinaire)",
+          note: "Versée à partir du 4e jour (3 jours de carence). Plafonnée. Week-ends compris."
+        },
+        {
+          cas: "Maintien de salaire légal",
+          formule: "Complément employeur jusqu’à 90 % du brut (puis 2/3) après 1 an d’ancienneté, à partir du 8e jour",
+          note: "Durée selon ancienneté. Souvent amélioré par la convention collective."
+        }
+      ],
+      objectifs: [
+        "Comprendre le mécanisme IJSS + maintien de salaire",
+        "Calculer le SJB et l’IJSS",
+        "Connaître les carences et conditions d’ancienneté",
+        "Traiter correctement l’absence sur le bulletin et en DSN"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Plafonds IJSS liés au SMIC",
+        source: "Code de la Sécurité sociale + Code du travail L1226-1",
+        others: "Carence SS : 3 jours • Maintien légal à partir du 8e jour"
+      },
+      warning: "Vérifier les conditions d’ouverture des droits aux IJSS et l’ancienneté pour le maintien. Attention aux conventions collectives qui améliorent souvent le maintien. Contrôler la subrogation et la DSN.",
+      cas: "Un salarié avec 1 an d’ancienneté est en arrêt 15 jours. Jours 1-3 : carence. Jours 4-7 : IJSS seulement. À partir du 8e : IJSS + complément employeur jusqu’à 90 %.",
+      controles: [
+        "Calcul du SJB et de l’IJSS",
+        "Application correcte des carences",
+        "Maintien selon ancienneté et convention",
+        "Subrogation éventuelle",
+        "Déclaration DSN (arrêt / reprise)"
+      ],
+      erreurs: [
+        "Oublier la carence de 3 jours",
+        "Mal calculer le SJB (plafond 1,4 SMIC)",
+        "Appliquer le maintien sans condition d’ancienneté",
+        "Ne pas déclarer l’arrêt en DSN"
+      ],
+      exercice: "Un salarié gagne 2 500 € brut/mois. Calcule son SJB approximatif et explique ce qu’il perçoit les 10 premiers jours d’un arrêt maladie ordinaire (avec 1 an d’ancienneté)."
+    }
+  }
+];
+
+export const news = [
+  {
+    id: 1,
+    category: "BOSS / Paramètres",
+    title: "PASS et PMSS 2027",
+    date: "16/10/2026",
+    excerpt: "Le plafond annuel sera fixé à 48 900 € au 1er janvier 2027 (+1,74 %). Un arrêté sera publié avant fin 2026."
+  },
+  {
+    id: 2,
+    category: "DSN",
+    title: "Évolutions déclaratives",
+    date: "À vérifier",
+    excerpt: "Suivi des versions de norme et des calendriers. Distinguer annonces et obligations applicables."
+  }
+];
