@@ -313,7 +313,64 @@ export const courses = [
     level: "Débutant",
     duration: "40 min",
     status: "À valider",
-    description: "Acquisition, indemnité (dixième / maintien) et report."
+    description: "Acquisition, indemnité (dixième / maintien) et report.",
+    content: {
+      pourquoi: "Les congés payés existent pour permettre au salarié de se reposer tout en maintenant sa rémunération. C’est un droit fondamental (2,5 jours ouvrables par mois de travail effectif, soit 30 jours par an).",
+      pourquoiChange: "Les règles d’acquisition, de prise et d’indemnisation sont stables dans le Code du travail, mais peuvent être améliorées par les conventions collectives ou accords d’entreprise (jours supplémentaires, périodes de référence différentes, etc.).",
+      roleBulletin: "L’indemnité de congés payés apparaît comme une ligne de rémunération pendant les périodes de congés. Elle remplace le salaire habituel et est soumise à cotisations.",
+      apparition: "Ligne spécifique « Indemnité de congés payés » ou « Congés payés » dans le bloc rémunération, avec impact sur le brut, les cotisations et le net.",
+      formules: [
+        {
+          cas: "Acquisition",
+          formule: "2,5 jours ouvrables par mois de travail effectif (ou période assimilée)",
+          note: "30 jours ouvrables pour une année complète. Arrondi au supérieur si fraction. Dès le 1er jour."
+        },
+        {
+          cas: "Règle du dixième",
+          formule: "Indemnité = (Rémunération brute de la période de référence ÷ 10) × (jours pris / jours acquis)",
+          note: "Période de référence classique : 1er juin N-1 au 31 mai N. Inclut salaire de base, primes régulières, HS, etc."
+        },
+        {
+          cas: "Maintien de salaire",
+          formule: "Indemnité = Salaire que le salarié aurait perçu s’il avait travaillé pendant les jours de congés",
+          note: "Comparaison obligatoire : on verse le montant le plus favorable entre dixième et maintien."
+        },
+        {
+          cas: "Indemnité compensatrice (sortie)",
+          formule: "Même calcul que l’indemnité de congés (dixième ou maintien le plus favorable) pour les jours acquis non pris",
+          note: "Due quel que soit le motif de rupture."
+        }
+      ],
+      objectifs: [
+        "Comprendre le droit aux congés payés et l’acquisition",
+        "Maîtriser le calcul de l’indemnité (comparaison dixième / maintien)",
+        "Savoir distinguer jours ouvrables et ouvrés",
+        "Gérer le report et l’indemnité compensatrice en fin de contrat"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Règles légales stables, améliorations conventionnelles possibles",
+        source: "Code du travail L3141 et suivants + Service-Public",
+        others: "2,5 jours ouvrables / mois • 30 jours / an • Comparaison dixième vs maintien"
+      },
+      warning: "Toujours comparer les deux méthodes (dixième et maintien) et retenir la plus favorable. Attention à la période de référence et aux éléments inclus dans la base. Les congés non pris doivent être reportés ou indemnisés selon les règles.",
+      cas: "Un salarié a acquis 30 jours et prend 12 jours. On calcule le dixième et le maintien, puis on verse le plus élevé.",
+      controles: [
+        "Acquisition correcte (2,5 jours / mois effectif)",
+        "Comparaison dixième vs maintien",
+        "Période de référence respectée",
+        "Éléments inclus dans la base de calcul",
+        "Indemnité compensatrice en cas de sortie"
+      ],
+      erreurs: [
+        "Ne pas comparer les deux méthodes",
+        "Oublier des éléments dans la base du dixième",
+        "Confondre jours ouvrables et ouvrés",
+        "Ne pas indemniser les congés non pris à la sortie"
+      ],
+      exercice: "Un salarié a perçu 24 000 € bruts sur la période de référence et a acquis 30 jours. Il prend 12 jours. Explique comment calculer l’indemnité selon les deux méthodes et laquelle retenir."
+    }
   },
   {
     id: "07",
