@@ -627,7 +627,7 @@ export const courses = [
     content: {
       pourquoi: "Le forfait jours permet aux cadres autonomes de ne pas être soumis à la durée légale de travail en heures, mais à un nombre de jours travaillés par an (généralement 218 jours). Il existe pour adapter l’organisation du temps de travail aux missions des cadres tout en garantissant des jours de repos.",
       pourquoiChange: "Le nombre maximum de jours (218) et les conditions d’éligibilité sont fixés par le Code du travail et les accords de branche/entreprise. Les minima conventionnels, les modalités de décompte et les règles de proratisation évoluent selon les conventions.",
-      roleBulletin: "Le bulletin affiche généralement une rémunération forfaitaire mensuelle (ou annualisée), sans décompte d’heures. Les jours de repos (RTT) peuvent apparaêtre en absences ou en compteurs.",
+      roleBulletin: "Le bulletin affiche généralement une rémunération forfaitaire mensuelle (ou annualisée), sans décompte d’heures. Les jours de repos (RTT) peuvent apparaître en absences ou en compteurs.",
       apparition: "Ligne de rémunération forfaitaire. Mention éventuelle du forfait jours. Pas d’heures supplémentaires au sens classique (sauf dépassement du forfait).",
       formules: [
         {
@@ -1096,6 +1096,67 @@ export const courses = [
         "Ignorer les évolutions 2027"
       ],
       exercice: "Construis un mini-cas intégrant entrée en cours de mois, temps partiel et absence. Liste les points de calcul et de contrôle."
+    }
+  },
+  {
+    id: "19",
+    slug: "evolutions-2027",
+    title: "19 — Évolutions 2027 et veille réglementaire",
+    level: "Expérimenté",
+    duration: "50 min",
+    status: "À valider",
+    description: "Principales évolutions 2027 et méthode de veille.",
+    content: {
+      pourquoi: "La veille réglementaire permet d’anticiper et d’appliquer correctement les changements (PASS, net social, DSN, etc.). Elle existe pour éviter les erreurs et les redressements.",
+      pourquoiChange: "Les règles évoluent chaque année via la LFSS, les décrets, le BOSS et les cahiers techniques DSN. Certaines évolutions sont majeures (ex. net social 2027).",
+      roleBulletin: "Les évolutions impactent directement les calculs (plafonds, taux, nets) et les mentions obligatoires du bulletin.",
+      apparition: "Mises à jour des paramètres dans le logiciel de paie, nouvelles lignes ou mentions, et adaptation des DSN.",
+      formules: [
+        {
+          cas: "Net social 2027",
+          formule: "Brut − cotisations salariales obligatoires + contributions patronales santé / prévoyance / retraite supplémentaire",
+          note: "Changement majeur au 01/01/2027. Ne modifie pas le net versé."
+        },
+        {
+          cas: "PASS / PMSS 2027",
+          formule: "48 900 € annuel / 4 075 € mensuel (+1,74 %)",
+          note: "Annoncé le 16/10/2026. Arrêté à publier avant fin 2026."
+        },
+        {
+          cas: "Norme DSN CT2027",
+          formule: "Application aux périodes à partir du 01/01/2027",
+          note: "Certaines rubriques modifiées ou supprimées."
+        }
+      ],
+      objectifs: [
+        "Connaître les principales évolutions 2027",
+        "Comprendre l’impact du net social et du PASS",
+        "Mettre en place une veille efficace (BOSS, Urssaf, LFSS)",
+        "Anticiper les adaptations logicielles et de process"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Net social inclut parts patronales dès 2027",
+        source: "BOSS + décret n° 2026-1129 + communiqué 16/10/2026",
+        others: "Norme CT2027 • Veille continue nécessaire"
+      },
+      warning: "Toujours vérifier les textes officiels (BOSS, arrêtés, décrets) avant application. Distinguer annonces et textes définitifs. Archiver les sources.",
+      cas: "Dès janvier 2027, le net social augmente pour les salariés bénéficiant d’une mutuelle ou prévoyance patronale, sans changer le net versé. Informer les salariés concernés (impact RSA/prime d’activité).",
+      controles: [
+        "Sources officielles consultées et archivées",
+        "Paramètres logiciel mis à jour",
+        "Communication aux salariés si nécessaire",
+        "Cohérence des DSN",
+        "Veille continue"
+      ],
+      erreurs: [
+        "Appliquer une annonce sans texte officiel",
+        "Oublier de mettre à jour le logiciel",
+        "Ne pas informer les salariés sur le net social",
+        "Ignorer les évolutions DSN"
+      ],
+      exercice: "Cite trois évolutions majeures de 2027 et explique comment tu organises ta veille pour les appliquer correctement."
     }
   }
 ];
