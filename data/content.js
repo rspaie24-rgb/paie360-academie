@@ -737,6 +737,67 @@ export const courses = [
       ],
       exercice: "Un salarié bénéficie de 15 repas gratuits dans le mois et utilise un véhicule de fonction à titre privé. Explique comment évaluer et traiter ces avantages sur le bulletin."
     }
+  },
+  {
+    id: "13",
+    slug: "prevoyance-mutuelle",
+    title: "13 — Prévoyance, mutuelle et retraite supplémentaire",
+    level: "Expérimenté",
+    duration: "50 min",
+    status: "À valider",
+    description: "Cotisations facultatives, exonérations, réintégration sociale et fiscale.",
+    content: {
+      pourquoi: "La prévoyance, la mutuelle (frais de santé) et la retraite supplémentaire complètent la protection sociale de base. Elles existent pour couvrir les risques (maladie, incapacité, décès, retraite) au-delà des régimes obligatoires.",
+      pourquoiChange: "Les règles d’exonération sociale et fiscale évoluent (plafonds liés au PASS). À partir de 2027, les contributions patronales de santé, prévoyance et retraite supplémentaire sont intégrées dans le montant net social (décret n° 2026-1129).",
+      roleBulletin: "Les cotisations salariales apparaissent en déduction. Les contributions patronales peuvent être exonérées dans certaines limites (réintégration sociale si dépassement). Elles impactent le net social à partir de 2027.",
+      apparition: "Bloc cotisations facultatives (prévoyance, mutuelle, retraite supplémentaire). Mentions éventuelles de réintégration sociale ou fiscale.",
+      formules: [
+        {
+          cas: "Exonération sociale prévoyance (2026)",
+          formule: "6 % du PASS + 1,5 % de la rémunération brute, dans la limite de 12 % du PASS",
+          note: "Au-delà : réintégration sociale. Caractère collectif et obligatoire obligatoire."
+        },
+        {
+          cas: "Exonération sociale retraite supplémentaire",
+          formule: "Le plus favorable entre 5 % du PASS et 5 % de la rémunération brute (plafonnée à 5 PASS)",
+          note: "Au-delà : réintégration sociale."
+        },
+        {
+          cas: "Net social à partir de 2027",
+          formule: "Brut − cotisations salariales obligatoires + contributions patronales santé / prévoyance / retraite supplémentaire",
+          note: "Changement majeur au 01/01/2027. Ne modifie pas le net versé."
+        }
+      ],
+      objectifs: [
+        "Distinguer prévoyance, mutuelle et retraite supplémentaire",
+        "Connaître les conditions d’exonération (collectif et obligatoire)",
+        "Comprendre la réintégration sociale et fiscale",
+        "Anticiper l’impact sur le net social en 2027"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Net social intègre les parts patronales dès 2027",
+        source: "Code de la Sécurité sociale + décret n° 2026-1129",
+        others: "Prévoyance : 6 % PASS + 1,5 % • Retraite supplémentaire : 5 % PASS ou 5 % brut"
+      },
+      warning: "Le régime doit être collectif et obligatoire pour bénéficier des exonérations. Vérifier les plafonds annuels. À partir de 2027, les contributions patronales augmentent le net social (impact possible sur RSA/prime d’activité).",
+      cas: "Un régime de prévoyance collectif et obligatoire. Les contributions patronales sont exonérées dans la limite de 6 % du PASS + 1,5 % du brut. Au-delà, réintégration sociale.",
+      controles: [
+        "Caractère collectif et obligatoire",
+        "Respect des plafonds d’exonération",
+        "Réintégration sociale le cas échéant",
+        "Impact sur le net social 2027",
+        "Déclaration DSN"
+      ],
+      erreurs: [
+        "Appliquer l’exonération sans caractère obligatoire",
+        "Oublier la réintégration en cas de dépassement",
+        "Ne pas intégrer les parts patronales dans le net social à partir de 2027",
+        "Confondre exonération sociale et fiscale"
+      ],
+      exercice: "Explique la différence entre exonération sociale et réintégration sociale pour une prévoyance, et pourquoi le net social change en 2027."
+    }
   }
 ];
 
