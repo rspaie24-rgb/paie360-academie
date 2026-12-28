@@ -277,7 +277,7 @@ export const courses = [
       ],
       objectifs: [
         "Distinguer heures supplémentaires et complémentaires",
-        "Connaître les majorations légales et les plafonds",
+        "Connaêtre les majorations légales et les plafonds",
         "Savoir calculer la rémunération selon la situation (temps plein / partiel)",
         "Identifier les exonérations et contrôles associés"
       ],
@@ -1212,6 +1212,66 @@ export const courses = [
         "Ne pas croiser les informations"
       ],
       exercice: "Rédige 3 questions de quiz (une sur le PMSS, une sur le net social 2027, une sur les contrôles Urssaf) avec leurs réponses."
+    }
+  },
+  {
+    id: "21",
+    slug: "boite-outils",
+    title: "21 — Boîte à outils et modèles",
+    level: "Expérimenté",
+    duration: "40 min",
+    status: "À valider",
+    description: "Modèles de documents, checklists et outils pratiques.",
+    content: {
+      pourquoi: "Une boîte à outils centralise les documents types et les checklists pour gagner du temps et sécuriser les process (DPAE, avenants, sorties, contrôles).",
+      pourquoiChange: "Les modèles évoluent avec les textes (mentions obligatoires, documents de sortie 2027, etc.).",
+      roleBulletin: "Les outils aident à vérifier la cohérence entre contrat, bulletin et DSN.",
+      apparition: "Checklists, modèles de courriers, listes de contrôles pré-clôture.",
+      formules: [
+        {
+          cas: "Checklist embauche",
+          formule: "DPAE + contrat + mentions obligatoires + intégration logiciel",
+          note: "À adapter selon le type de contrat."
+        },
+        {
+          cas: "Checklist sortie",
+          formule: "ICCP + documents de fin de contrat + DSN événementielle",
+          note: "Comparer dixième et maintien."
+        },
+        {
+          cas: "Checklist contrôle Urssaf",
+          formule: "Délais + justificatifs + recours amiable",
+          note: "Respecter les étapes et les délais."
+        }
+      ],
+      objectifs: [
+        "Disposer de modèles et checklists opérationnels",
+        "Sécuriser les process d’embauche et de sortie",
+        "Faciliter les contrôles et régularisations",
+        "Adapter les outils aux évolutions 2027"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Outils adaptés aux évolutions 2027",
+        source: "Bonnes pratiques + sources officielles",
+        others: "Checklists embauche / sortie / contrôles"
+      },
+      warning: "Les modèles sont des aides. Toujours les adapter à la situation et vérifier les textes en vigueur. Archiver les justificatifs.",
+      cas: "Une checklist de sortie inclut : calcul ICCP (deux méthodes), remise des documents, DSN de fin de contrat et archivage.",
+      controles: [
+        "Modèles à jour",
+        "Checklists complètes",
+        "Cohérence avec les modules",
+        "Adaptabilité aux cas particuliers"
+      ],
+      erreurs: [
+        "Utiliser un modèle obsolète",
+        "Oublier une étape de checklist",
+        "Ne pas adapter à la situation",
+        "Ne pas archiver les documents"
+      ],
+      exercice: "Liste les éléments d’une checklist de sortie et explique pourquoi la comparaison dixième/maintien est indispensable."
     }
   }
 ];
