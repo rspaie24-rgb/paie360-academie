@@ -615,6 +615,67 @@ export const courses = [
       ],
       exercice: "Un salarié a 12 ans d’ancienneté et un salaire de référence de 2 800 €. Calcule l’indemnité légale minimum et explique ce qui se passe si l’indemnité négociée est de 15 000 €."
     }
+  },
+  {
+    id: "11",
+    slug: "forfait-jours",
+    title: "11 — Forfait jours / cadres",
+    level: "Expérimenté",
+    duration: "45 min",
+    status: "À valider",
+    description: "Convention de forfait en jours, 218 jours, RTT et rémunération.",
+    content: {
+      pourquoi: "Le forfait jours permet aux cadres autonomes de ne pas être soumis à la durée légale de travail en heures, mais à un nombre de jours travaillés par an (généralement 218 jours). Il existe pour adapter l’organisation du temps de travail aux missions des cadres tout en garantissant des jours de repos.",
+      pourquoiChange: "Le nombre maximum de jours (218) et les conditions d’éligibilité sont fixés par le Code du travail et les accords de branche/entreprise. Les minima conventionnels, les modalités de décompte et les règles de proratisation évoluent selon les conventions.",
+      roleBulletin: "Le bulletin affiche généralement une rémunération forfaitaire mensuelle (ou annualisée), sans décompte d’heures. Les jours de repos (RTT) peuvent apparaître en absences ou en compteurs.",
+      apparition: "Ligne de rémunération forfaitaire. Mention éventuelle du forfait jours. Pas d’heures supplémentaires au sens classique (sauf dépassement du forfait).",
+      formules: [
+        {
+          cas: "Forfait annuel",
+          formule: "Maximum légal : 218 jours travaillés par an (journée de solidarité incluse)",
+          note: "Peut être inférieur selon l’accord. RTT = jours ouvrés théoriques − CP − forfait."
+        },
+        {
+          cas: "Proratisation (entrée/sortie)",
+          formule: "Forfait proratisé = 218 × (jours calendaires de présence / jours de l’année)",
+          note: "Ou selon les modalités de l’accord (jours ouvrés, etc.). Arrondi au demi-jour supérieur souvent."
+        },
+        {
+          cas: "Rémunération",
+          formule: "Salaire forfaitaire ≥ minimum conventionnel (et SMIC applicable)",
+          note: "Pas de majoration d’heures supplémentaires. Contrôle du respect des minima de classification."
+        }
+      ],
+      objectifs: [
+        "Comprendre le principe du forfait jours et ses conditions",
+        "Connaître le plafond de 218 jours et le calcul des RTT",
+        "Savoir proratiser en cas d’entrée/sortie",
+        "Vérifier la rémunération et les obligations de suivi"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Maximum 218 jours / an",
+        source: "Code du travail + accords de branche / entreprise",
+        others: "RTT variables selon calendrier • Suivi des jours obligatoire"
+      },
+      warning: "Le forfait jours nécessite un accord collectif et une convention individuelle. L’employeur doit assurer le suivi des jours travaillés et des repos. Attention aux conventions de branche qui peuvent fixer des conditions spécifiques (ex. Syntec).",
+      cas: "Un cadre au forfait 218 jours. Sur une année avec 9 jours fériés ouvrés et 25 CP, il a environ 8 à 12 RTT. En cas d’entrée en avril, le forfait est proratisé.",
+      controles: [
+        "Existence d’un accord collectif et d’une convention individuelle",
+        "Respect du maximum de 218 jours",
+        "Suivi des jours travaillés et des repos",
+        "Rémunération ≥ minimum conventionnel",
+        "Proratisation correcte en cours d’année"
+      ],
+      erreurs: [
+        "Appliquer le forfait sans accord",
+        "Dépasser 218 jours sans contrepartie",
+        "Oublier le suivi des jours",
+        "Sous-rémunérer par rapport au minimum conventionnel"
+      ],
+      exercice: "Un cadre entre le 1er avril sur un forfait 218 jours. Explique comment proratiser son forfait et ses RTT pour l’année."
+    }
   }
 ];
 
