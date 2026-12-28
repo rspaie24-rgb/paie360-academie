@@ -627,7 +627,7 @@ export const courses = [
     content: {
       pourquoi: "Le forfait jours permet aux cadres autonomes de ne pas être soumis à la durée légale de travail en heures, mais à un nombre de jours travaillés par an (généralement 218 jours). Il existe pour adapter l’organisation du temps de travail aux missions des cadres tout en garantissant des jours de repos.",
       pourquoiChange: "Le nombre maximum de jours (218) et les conditions d’éligibilité sont fixés par le Code du travail et les accords de branche/entreprise. Les minima conventionnels, les modalités de décompte et les règles de proratisation évoluent selon les conventions.",
-      roleBulletin: "Le bulletin affiche généralement une rémunération forfaitaire mensuelle (ou annualisée), sans décompte d’heures. Les jours de repos (RTT) peuvent apparaître en absences ou en compteurs.",
+      roleBulletin: "Le bulletin affiche généralement une rémunération forfaitaire mensuelle (ou annualisée), sans décompte d’heures. Les jours de repos (RTT) peuvent apparaêtre en absences ou en compteurs.",
       apparition: "Ligne de rémunération forfaitaire. Mention éventuelle du forfait jours. Pas d’heures supplémentaires au sens classique (sauf dépassement du forfait).",
       formules: [
         {
@@ -919,6 +919,67 @@ export const courses = [
         "Ne pas remettre les informations obligatoires au salarié"
       ],
       exercice: "Un salarié passe de 35 h à 28 h en cours de mois. Explique les formalités à effectuer et l’impact sur le bulletin."
+    }
+  },
+  {
+    id: "16",
+    slug: "prelevement-source",
+    title: "16 — Prélèvement à la source et fiscalité",
+    level: "Expérimenté",
+    duration: "50 min",
+    status: "À valider",
+    description: "Taux personnalisé, taux neutre, base imposable et cas particuliers.",
+    content: {
+      pourquoi: "Le prélèvement à la source (PAS) permet de collecter l’impôt sur le revenu au fil de l’année. Il existe pour éviter les régularisations importantes en fin d’année et adapter le prélèvement à la situation du foyer.",
+      pourquoiChange: "Les grilles de taux neutre et les abattements (contrats courts) sont revalorisés chaque année. Les taux personnalisés sont transmis mensuellement via CRM DGFiP.",
+      roleBulletin: "Le PAS apparaît en bas du bulletin comme une déduction du net à payer. Il est calculé sur le net imposable.",
+      apparition: "Ligne « Prélèvement à la source » avec le taux appliqué et le montant. Mention du taux personnalisé ou neutre.",
+      formules: [
+        {
+          cas: "Taux personnalisé",
+          formule: "Net imposable × taux transmis par la DGFiP (CRM mensuel)",
+          note: "Prioritaire. Mis à jour mensuellement."
+        },
+        {
+          cas: "Taux neutre (défaut)",
+          formule: "Net imposable × taux de la grille selon la tranche",
+          note: "Appliqué si pas de taux personnalisé. Grille 2026 : 0 % jusqu’à 1 635 €, puis progressif."
+        },
+        {
+          cas: "Contrats courts (< 2 mois)",
+          formule: "(Net imposable − abattement) × taux neutre",
+          note: "Abattement 2026 : 748 €, puis 766 € (juin), puis 778 € (décembre)."
+        }
+      ],
+      objectifs: [
+        "Distinguer taux personnalisé et taux neutre",
+        "Calculer le PAS selon la base et le taux",
+        "Connaître les cas particuliers (contrats courts, HS exonérées)",
+        "Traiter correctement le PAS sur le bulletin et en DSN"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Grille taux neutre 2026",
+        source: "Article 204 H du CGI + BOI",
+        others: "Taux personnalisé via CRM • Taux neutre par défaut • Abattement contrats courts"
+      },
+      warning: "Toujours appliquer le taux transmis par CRM en priorité. Vérifier les abattements pour les contrats courts. Les heures supplémentaires exonérées sont hors base (plafond 7 500 €).",
+      cas: "Un salarié avec un net imposable de 2 000 € et un taux personnalisé de 5 % : PAS = 100 €. Sans taux personnalisé, application du taux neutre de la grille.",
+      controles: [
+        "Taux appliqué (personnalisé ou neutre)",
+        "Base correcte (net imposable)",
+        "Abattement contrats courts",
+        "Cohérence avec le CRM DGFiP",
+        "Déclaration DSN"
+      ],
+      erreurs: [
+        "Appliquer le taux neutre alors qu’un taux personnalisé est disponible",
+        "Oublier l’abattement pour les contrats courts",
+        "Inclure les HS exonérées dans la base",
+        "Ne pas mettre à jour le taux mensuellement"
+      ],
+      exercice: "Un salarié a un net imposable de 2 500 € et aucun taux personnalisé transmis. Explique comment déterminer le taux et calculer le PAS."
     }
   }
 ];
