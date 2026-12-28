@@ -627,7 +627,7 @@ export const courses = [
     content: {
       pourquoi: "Le forfait jours permet aux cadres autonomes de ne pas être soumis à la durée légale de travail en heures, mais à un nombre de jours travaillés par an (généralement 218 jours). Il existe pour adapter l’organisation du temps de travail aux missions des cadres tout en garantissant des jours de repos.",
       pourquoiChange: "Le nombre maximum de jours (218) et les conditions d’éligibilité sont fixés par le Code du travail et les accords de branche/entreprise. Les minima conventionnels, les modalités de décompte et les règles de proratisation évoluent selon les conventions.",
-      roleBulletin: "Le bulletin affiche généralement une rémunération forfaitaire mensuelle (ou annualisée), sans décompte d’heures. Les jours de repos (RTT) peuvent apparaître en absences ou en compteurs.",
+      roleBulletin: "Le bulletin affiche généralement une rémunération forfaitaire mensuelle (ou annualisée), sans décompte d’heures. Les jours de repos (RTT) peuvent apparaêtre en absences ou en compteurs.",
       apparition: "Ligne de rémunération forfaitaire. Mention éventuelle du forfait jours. Pas d’heures supplémentaires au sens classique (sauf dépassement du forfait).",
       formules: [
         {
@@ -1041,6 +1041,61 @@ export const courses = [
         "Ne pas conserver les justificatifs"
       ],
       exercice: "Tu reçois une lettre d’observations Urssaf. Explique les étapes à suivre et les délais à respecter pour contester."
+    }
+  },
+  {
+    id: "18",
+    slug: "synthese-cas-pratiques",
+    title: "18 — Synthèse et cas pratiques transverses",
+    level: "Expérimenté",
+    duration: "60 min",
+    status: "À valider",
+    description: "Mise en situation complète intégrant plusieurs thèmes de paie.",
+    content: {
+      pourquoi: "La synthèse permet de relier les notions apprises (cotisations, absences, temps de travail, fin de contrat, DSN, etc.) dans des situations réelles et complexes.",
+      pourquoiChange: "Les cas pratiques évoluent avec les réformes (net social 2027, RGDU, normes DSN). Ils servent à valider la maîtrise globale.",
+      roleBulletin: "Un cas complet impacte plusieurs blocs du bulletin (rémunération, absences, cotisations, nets, PAS) et génère une DSN cohérente.",
+      apparition: "Bulletin complet + éventuels documents de sortie + DSN mensuelle ou événementielle.",
+      formules: [
+        {
+          cas: "Cas complet (entrée + temps partiel + absence)",
+          formule: "Proratisation PMSS + majorations + IJSS/maintien + nets + PAS",
+          note: "Appliquer successivement toutes les règles apprises."
+        },
+        {
+          cas: "Sortie avec ICCP et rupture",
+          formule: "ICCP (dixième vs maintien) + indemnité de rupture + documents + DSN",
+          note: "Comparer les méthodes et appliquer les exonérations."
+        }
+      ],
+      objectifs: [
+        "Articuler plusieurs notions dans un cas réel",
+        "Vérifier la cohérence globale d’un bulletin et d’une DSN",
+        "Identifier les points de vigilance transverses",
+        "Préparer une validation opérationnelle"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Intégration de toutes les évolutions 2027",
+        source: "Synthèse des modules précédents",
+        others: "Cas multi-thèmes • Contrôles croisés"
+      },
+      warning: "Toujours croiser les informations (contrat, absences, taux, DSN). Une erreur en amont se propage sur tout le bulletin et la déclaration.",
+      cas: "Salarié en temps partiel qui entre en cours de mois, a une absence maladie et sort en fin de mois : appliquer proratisation, IJSS, ICCP et DSN de sortie.",
+      controles: [
+        "Cohérence de bout en bout",
+        "Application correcte de toutes les règles",
+        "Documents et DSN complets",
+        "Points de vigilance identifiés"
+      ],
+      erreurs: [
+        "Traiter les éléments isolément",
+        "Oublier une proratisation ou une comparaison",
+        "Ne pas vérifier la DSN",
+        "Ignorer les évolutions 2027"
+      ],
+      exercice: "Construis un mini-cas intégrant entrée en cours de mois, temps partiel et absence. Liste les points de calcul et de contrôle."
     }
   }
 ];
