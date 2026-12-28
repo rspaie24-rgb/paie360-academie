@@ -554,6 +554,67 @@ export const courses = [
       ],
       exercice: "Explique la différence entre DSN mensuelle et DSN événementielle, et cite une évolution importante de la norme CT2027."
     }
+  },
+  {
+    id: "10",
+    slug: "rupture-conventionnelle",
+    title: "10 — Rupture conventionnelle et indemnités",
+    level: "Expérimenté",
+    duration: "50 min",
+    status: "À valider",
+    description: "Indemnité spécifique, calcul légal, exonérations et fiscalité.",
+    content: {
+      pourquoi: "La rupture conventionnelle permet à l’employeur et au salarié de convenir ensemble de la fin du contrat de travail. L’indemnité spécifique de rupture conventionnelle existe pour compenser la perte d’emploi et ne peut pas être inférieure à l’indemnité légale de licenciement.",
+      pourquoiChange: "Le mode de calcul est stable (basé sur l’indemnité légale de licenciement). Les règles d’exonération fiscale et sociale évoluent (plafonds liés au PASS, projets de réforme 2027). Les conventions collectives peuvent prévoir des montants plus favorables.",
+      roleBulletin: "L’indemnité apparaît sur le bulletin de sortie (solde de tout compte). Elle est distincte du salaire et de l’ICCP. Une partie peut être exonérée de cotisations et d’impôt.",
+      apparition: "Ligne spécifique « Indemnité de rupture conventionnelle » ou « Indemnité spécifique ». Documents : convention de rupture homologuée, certificat de travail, solde de tout compte, attestation employeur.",
+      formules: [
+        {
+          cas: "Indemnité légale (minimum)",
+          formule: "1/4 de mois de salaire par année d’ancienneté jusqu’à 10 ans + 1/3 de mois par année au-delà",
+          note: "Salaire de référence = le plus favorable entre moyenne des 12 derniers mois ou des 3 derniers mois. Années incomplètes au prorata des mois complets."
+        },
+        {
+          cas: "Exonération cotisations",
+          formule: "Exonérée jusqu’à 2 PASS (ou montant légal/conventionnel selon les cas)",
+          note: "Au-delà, soumise aux cotisations. Plafond 2026 : ~96 120 €. À vérifier pour 2027."
+        },
+        {
+          cas: "CSG / CRDS",
+          formule: "CSG 9,20 % + CRDS 0,50 % sur la part qui dépasse le montant légal ou conventionnel",
+          note: "Sans abattement de 1,75 %. Règles fiscales spécifiques."
+        }
+      ],
+      objectifs: [
+        "Calculer l’indemnité spécifique de rupture conventionnelle",
+        "Connaître le salaire de référence et le minimum légal",
+        "Comprendre les règles d’exonération sociale et fiscale",
+        "Traiter correctement l’indemnité sur le bulletin et en DSN"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Minimum = indemnité légale de licenciement",
+        source: "Code du travail L1237-13 + R1234-4",
+        others: "1/4 jusqu’à 10 ans • 1/3 au-delà • Exonération jusqu’à 2 PASS"
+      },
+      warning: "L’indemnité ne peut pas être inférieure au minimum légal. Vérifier les règles d’exonération (2 PASS) et les éventuelles évolutions 2027. Attention aux conditions d’homologation de la convention.",
+      cas: "Un salarié avec 6 ans d’ancienneté et un salaire de référence de 3 000 € : indemnité minimum = 3 000 × 1/4 × 6 = 4 500 €. Si l’indemnité négociée est supérieure, seule la part au-delà du légal est soumise à CSG/CRDS.",
+      controles: [
+        "Calcul du salaire de référence (12 ou 3 mois)",
+        "Application correcte des taux 1/4 et 1/3",
+        "Respect du minimum légal",
+        "Exonérations cotisations et fiscales",
+        "Documents et DSN de sortie"
+      ],
+      erreurs: [
+        "Verser une indemnité inférieure au minimum légal",
+        "Mal calculer le salaire de référence",
+        "Oublier les règles d’exonération",
+        "Ne pas déclarer correctement en DSN"
+      ],
+      exercice: "Un salarié a 12 ans d’ancienneté et un salaire de référence de 2 800 €. Calcule l’indemnité légale minimum et explique ce qui se passe si l’indemnité négociée est de 15 000 €."
+    }
   }
 ];
 
