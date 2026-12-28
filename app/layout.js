@@ -1,8 +1,8 @@
 import './globals.css'
 
 export const metadata = {
-  title: 'PAIE360 Académie',
-  description: 'Plateforme de formation à la paie française',
+  title: '6Success Academy',
+  description: 'Plateforme de formation à la paie et à l’administration du personnel',
 }
 
 export default function RootLayout({ children }) {
@@ -10,7 +10,7 @@ export default function RootLayout({ children }) {
     <html lang="fr">
       <body>
         <header className="header">
-          <div className="brand">PAIE<span>360</span> <small>ACADÉMIE</small></div>
+          <div className="brand">6<span>Success</span> <small>ACADEMY</small></div>
           <nav>
             <a href="/">Accueil</a>
             <a href="/catalogue">Formations</a>
@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
         </header>
         <main>{children}</main>
         <footer className="footer">
-          PAIE360 Académie • V1 • Contenus en cours de validation réglementaire
+          6Success Academy • V1 • Contenus en cours de validation réglementaire
         </footer>
       </body>
     </html>
