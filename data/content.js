@@ -627,7 +627,7 @@ export const courses = [
     content: {
       pourquoi: "Le forfait jours permet aux cadres autonomes de ne pas être soumis à la durée légale de travail en heures, mais à un nombre de jours travaillés par an (généralement 218 jours). Il existe pour adapter l’organisation du temps de travail aux missions des cadres tout en garantissant des jours de repos.",
       pourquoiChange: "Le nombre maximum de jours (218) et les conditions d’éligibilité sont fixés par le Code du travail et les accords de branche/entreprise. Les minima conventionnels, les modalités de décompte et les règles de proratisation évoluent selon les conventions.",
-      roleBulletin: "Le bulletin affiche généralement une rémunération forfaitaire mensuelle (ou annualisée), sans décompte d’heures. Les jours de repos (RTT) peuvent apparaêtre en absences ou en compteurs.",
+      roleBulletin: "Le bulletin affiche généralement une rémunération forfaitaire mensuelle (ou annualisée), sans décompte d’heures. Les jours de repos (RTT) peuvent apparaître en absences ou en compteurs.",
       apparition: "Ligne de rémunération forfaitaire. Mention éventuelle du forfait jours. Pas d’heures supplémentaires au sens classique (sauf dépassement du forfait).",
       formules: [
         {
@@ -980,6 +980,67 @@ export const courses = [
         "Ne pas mettre à jour le taux mensuellement"
       ],
       exercice: "Un salarié a un net imposable de 2 500 € et aucun taux personnalisé transmis. Explique comment déterminer le taux et calculer le PAS."
+    }
+  },
+  {
+    id: "17",
+    slug: "controles-urssaf",
+    title: "17 — Contrôles Urssaf et contentieux",
+    level: "Expérimenté",
+    duration: "55 min",
+    status: "À valider",
+    description: "Déroulement du contrôle, redressement et voies de recours.",
+    content: {
+      pourquoi: "Les contrôles Urssaf vérifient l’exactitude des assiettes et des cotisations. Ils existent pour sécuriser le financement de la protection sociale et détecter les erreurs ou irrégularités.",
+      pourquoiChange: "Les procédures et délais évoluent (période contradictoire, recours amiable). Les majorations peuvent être renforcées en cas de travail dissimulé.",
+      roleBulletin: "Le contrôle porte sur les données des bulletins et des DSN. Un redressement peut entraîner des régularisations rétroactives.",
+      apparition: "Lettre d’observations, mise en demeure, éventuel redressement. Impact possible sur les bulletins rectificatifs.",
+      formules: [
+        {
+          cas: "Période contradictoire",
+          formule: "30 jours pour répondre à la lettre d’observations (60 jours sur demande)",
+          note: "Étape décisive pour contester chef par chef."
+        },
+        {
+          cas: "Recours amiable",
+          formule: "Saisine de la commission de recours amiable (CRA) dans les 2 mois de la mise en demeure",
+          note: "Préalable obligatoire avant saisine du juge."
+        },
+        {
+          cas: "Contentieux judiciaire",
+          formule: "Saisine du pôle social du tribunal judiciaire dans les 2 mois de la décision CRA ou rejet implicite",
+          note: "Dernière voie de recours."
+        }
+      ],
+      objectifs: [
+        "Comprendre le déroulement d’un contrôle Urssaf",
+        "Connaître les étapes du redressement",
+        "Maîtriser les voies de recours et leurs délais",
+        "Préparer une défense efficace"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Délai de reprise généralement 3 ans",
+        source: "Code de la Sécurité sociale L.243-7 et suivants",
+        others: "Période contradictoire 30/60 jours • CRA 2 mois • Tribunal 2 mois"
+      },
+      warning: "Respecter strictement les délais. La période contradictoire est cruciale. Un recours amiable est obligatoire avant le contentieux judiciaire.",
+      cas: "Réception d’une lettre d’observations : répondre dans les 30 jours avec justificatifs, chef par chef, avant toute mise en demeure.",
+      controles: [
+        "Respect des délais de réponse",
+        "Justificatifs complets",
+        "Cohérence des données transmises",
+        "Suivi des recours",
+        "Archivage des échanges"
+      ],
+      erreurs: [
+        "Ne pas répondre dans les délais",
+        "Contester de manière globale sans détail",
+        "Oublier le recours amiable avant le juge",
+        "Ne pas conserver les justificatifs"
+      ],
+      exercice: "Tu reçois une lettre d’observations Urssaf. Explique les étapes à suivre et les délais à respecter pour contester."
     }
   }
 ];
