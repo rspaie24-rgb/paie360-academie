@@ -676,6 +676,67 @@ export const courses = [
       ],
       exercice: "Un cadre entre le 1er avril sur un forfait 218 jours. Explique comment proratiser son forfait et ses RTT pour l’année."
     }
+  },
+  {
+    id: "12",
+    slug: "avantages-nature",
+    title: "12 — Avantages en nature et frais",
+    level: "Expérimenté",
+    duration: "45 min",
+    status: "À valider",
+    description: "Évaluation forfaitaire ou réelle, nourriture, logement, véhicule et frais professionnels.",
+    content: {
+      pourquoi: "Les avantages en nature (repas, logement, véhicule, etc.) font partie de la rémunération. Ils doivent être évalués et soumis aux cotisations sociales. Les frais professionnels, eux, peuvent être remboursés en franchise de cotisations s’ils correspondent à des dépenses professionnelles.",
+      pourquoiChange: "Les barèmes forfaitaires des avantages en nature sont revalorisés chaque année (arrêté du 25 février 2025). Les règles d’évaluation (réel ou forfait) et les conditions d’exonération des frais professionnels évoluent avec les textes et la jurisprudence.",
+      roleBulletin: "L’avantage en nature est ajouté au brut pour le calcul des cotisations et du net imposable, puis déduit avant le net à payer (le salarié l’a déjà reçu en nature). Les frais professionnels apparaissent en remboursement ou en abattement.",
+      apparition: "Ligne d’avantage en nature (ajoutée puis déduite). Lignes de remboursement de frais ou abattement forfaitaire.",
+      formules: [
+        {
+          cas: "Nourriture (forfait 2026)",
+          formule: "5,50 € par repas ou 11,00 € par journée",
+          note: "Dans HCR : minimum garanti par repas. Revalorisé chaque année."
+        },
+        {
+          cas: "Logement / Véhicule",
+          formule: "Évaluation au réel (valeur marché) ou au forfait selon barème Urssaf",
+          note: "L’employeur choisit la méthode. Le forfait est un minimum."
+        },
+        {
+          cas: "Frais professionnels",
+          formule: "Remboursement sur justificatifs (franchise de cotisations) ou abattement forfaitaire",
+          note: "Doivent correspondre à des dépenses professionnelles réelles. Plafonds selon nature."
+        }
+      ],
+      objectifs: [
+        "Distinguer avantages en nature et frais professionnels",
+        "Connaître les modes d’évaluation (réel ou forfait)",
+        "Savoir traiter correctement sur le bulletin",
+        "Appliquer les règles d’exonération des frais"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Barèmes revalorisés chaque année",
+        source: "Arrêté du 25 février 2025 + BOSS / Urssaf",
+        others: "Nourriture : 5,50 €/repas • Véhicule et logement : réel ou forfait"
+      },
+      warning: "L’évaluation forfaitaire est un minimum. Vérifier les barèmes en vigueur pour l’année. Les frais professionnels doivent être justifiés et professionnels pour être exonérés.",
+      cas: "Un salarié déjeune gratuitement 20 jours dans le mois : avantage nourriture = 20 × 5,50 € = 110 €. Ce montant est ajouté au brut puis déduit avant le net à payer.",
+      controles: [
+        "Choix d’évaluation (réel ou forfait) cohérent",
+        "Application des barèmes en vigueur",
+        "Traitement correct sur le bulletin (ajout puis déduction)",
+        "Justificatifs pour les frais professionnels",
+        "Déclaration DSN"
+      ],
+      erreurs: [
+        "Oublier de réintégrer l’avantage en nature dans le brut",
+        "Utiliser un barème obsolète",
+        "Exonérer des frais non professionnels",
+        "Mal traiter la déduction avant le net à payer"
+      ],
+      exercice: "Un salarié bénéficie de 15 repas gratuits dans le mois et utilise un véhicule de fonction à titre privé. Explique comment évaluer et traiter ces avantages sur le bulletin."
+    }
   }
 ];
 
