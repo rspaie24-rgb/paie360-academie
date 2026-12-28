@@ -466,7 +466,7 @@ export const courses = [
       objectifs: [
         "Comprendre le mécanisme IJSS + maintien de salaire",
         "Calculer le SJB et l’IJSS",
-        "Connaître les carences et conditions d’ancienneté",
+        "Connaêtre les carences et conditions d’ancienneté",
         "Traiter correctement l’absence sur le bulletin et en DSN"
       ],
       values: {
@@ -1157,6 +1157,61 @@ export const courses = [
         "Ignorer les évolutions DSN"
       ],
       exercice: "Cite trois évolutions majeures de 2027 et explique comment tu organises ta veille pour les appliquer correctement."
+    }
+  },
+  {
+    id: "20",
+    slug: "quiz-validation",
+    title: "20 — Quiz et validation finale",
+    level: "Expérimenté",
+    duration: "45 min",
+    status: "À valider",
+    description: "Évaluation des connaissances et validation globale.",
+    content: {
+      pourquoi: "Le quiz et la validation finale permettent de mesurer la maîtrise des notions et de détecter les points à renforcer avant la mise en pratique.",
+      pourquoiChange: "Les questions intègrent les évolutions 2027 pour rester à jour.",
+      roleBulletin: "Les questions portent sur la lecture et le contrôle d’un bulletin complet, ainsi que sur les déclarations associées.",
+      apparition: "Questions à choix multiples, cas pratiques et points de vigilance.",
+      formules: [
+        {
+          cas: "Exemple de question",
+          formule: "Quelle est la principale évolution du montant net social au 01/01/2027 ?",
+          note: "Réponse : inclusion des contributions patronales de santé, prévoyance et retraite supplémentaire."
+        },
+        {
+          cas: "Exemple de cas",
+          formule: "Salarié en temps partiel avec absence : quels éléments proratiser ?",
+          note: "PMSS, SMIC de référence RGDU, etc."
+        }
+      ],
+      objectifs: [
+        "Évaluer la maîtrise globale des modules",
+        "Identifier les points de vigilance",
+        "Valider la capacité à appliquer les règles 2027",
+        "Préparer la mise en pratique opérationnelle"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Intégration des évolutions 2027",
+        source: "Synthèse de l’ensemble des modules",
+        others: "Quiz multi-niveaux • Cas pratiques"
+      },
+      warning: "Ce quiz est un outil d’auto-évaluation. Les réponses doivent être vérifiées avec les sources officielles avant application en production.",
+      cas: "Un quiz type peut inclure : calcul d’un PMSS proratisé, impact du net social 2027, délai de réponse à une lettre d’observations Urssaf, etc.",
+      controles: [
+        "Compréhension des notions clés",
+        "Application correcte des formules",
+        "Connaissance des évolutions 2027",
+        "Points de vigilance identifiés"
+      ],
+      erreurs: [
+        "Confondre les notions (net social / net à payer)",
+        "Oublier les proratisations",
+        "Ignorer les délais de recours",
+        "Ne pas croiser les informations"
+      ],
+      exercice: "Rédige 3 questions de quiz (une sur le PMSS, une sur le net social 2027, une sur les contrôles Urssaf) avec leurs réponses."
     }
   }
 ];
