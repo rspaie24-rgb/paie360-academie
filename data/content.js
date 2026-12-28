@@ -1334,6 +1334,67 @@ export const courses = [
       ],
       exercice: "Liste trois points à vérifier dans ton logiciel après la mise à jour 2027, et explique pourquoi."
     }
+  },
+  {
+    id: "23",
+    slug: "management-paie",
+    title: "23 — Management de la paie et organisation",
+    level: "Expérimenté",
+    duration: "50 min",
+    status: "À valider",
+    description: "Organisation du service paie, planning, contrôles et communication.",
+    content: {
+      pourquoi: "Le management de la paie organise les process, les contrôles et la communication pour garantir la fiabilité des bulletins et des déclarations. Il existe pour réduire les risques et améliorer l’efficacité.",
+      pourquoiChange: "Les process évoluent avec les outils (logiciels, DSN) et les réformes. Une bonne organisation permet d’absorber les changements (net social 2027, normes DSN, etc.).",
+      roleBulletin: "Une organisation claire permet de produire des bulletins justes et de détecter les erreurs avant clôture.",
+      apparition: "Planning de clôture, checklists, points de contrôle, communication avec les salariés et les managers.",
+      formules: [
+        {
+          cas: "Planning de clôture",
+          formule: "Collecte des variables → calcul → contrôles → validation → transmission DSN → virement",
+          note: "Définir des échéances internes strictes."
+        },
+        {
+          cas: "Contrôles croisés",
+          formule: "Comparaison N/N-1 + points de vigilance (entrées/sorties, absences, taux)",
+          note: "Systématiser avant validation."
+        },
+        {
+          cas: "Communication",
+          formule: "Informer les salariés des évolutions (net social 2027) et des impacts",
+          note: "Anticiper les questions."
+        }
+      ],
+      objectifs: [
+        "Organiser le process de paie de bout en bout",
+        "Mettre en place des contrôles efficaces",
+        "Gérer la communication interne",
+        "Anticiper les évolutions réglementaires"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Organisation adaptée aux évolutions 2027",
+        source: "Bonnes pratiques de gestion de paie",
+        others: "Planning + checklists + communication"
+      },
+      warning: "Une bonne organisation réduit les risques, mais ne remplace pas la vigilance sur les calculs et les textes. Documenter les process.",
+      cas: "Planning type : J-5 collecte des variables, J-3 calcul et contrôles, J-1 validation et DSN, J0 virement.",
+      controles: [
+        "Planning respecté",
+        "Checklists utilisées",
+        "Contrôles croisés effectués",
+        "Communication faite",
+        "Archivage des preuves"
+      ],
+      erreurs: [
+        "Ne pas planifier les échéances",
+        "Oublier les contrôles",
+        "Ne pas communiquer les évolutions",
+        "Ne pas documenter les process"
+      ],
+      exercice: "Propose un planning de clôture pour un mois type et liste trois points de contrôle indispensables."
+    }
   }
 ];
 
