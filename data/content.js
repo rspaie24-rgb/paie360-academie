@@ -193,7 +193,57 @@ export const courses = [
     level: "Débutant",
     duration: "35 min",
     status: "À valider",
-    description: "Brut, net à payer, net imposable, montant net social."
+    description: "Brut, net à payer, net imposable, montant net social.",
+    content: {
+      pourquoi: "Passer du salaire brut au net permet de déterminer ce que le salarié reçoit réellement (net à payer), ce qui est soumis à l’impôt (net imposable) et ce qui sert de base à certaines prestations sociales (montant net social). Ces notions existent pour clarifier les prélèvements et les droits.",
+      pourquoiChange: "Les définitions et modes de calcul évoluent avec les réformes (ex. montant net social qui intègre les contributions patronales de santé/prévoyance à partir de 2027 – décret n° 2026-1129). Les taux de cotisations et le PMSS changent aussi chaque année.",
+      roleBulletin: "Le bulletin affiche clairement : salaire brut, total des cotisations salariales, montant net social, net imposable, net à payer avant impôt, et net à payer après prélèvement à la source.",
+      apparition: "Bloc en bas du bulletin (ou zones dédiées dans le modèle rénové obligatoire en 2027). Le net social est particulièrement important pour le RSA et la prime d’activité.",
+      formules: [
+        {
+          cas: "Net à payer avant impôt",
+          formule: "Brut − cotisations salariales obligatoires (vieillesse, retraite complémentaire, CSG/CRDS, etc.) − cotisations salariales facultatives (mutuelle, prévoyance…)",
+          note: "C’est le montant versé au salarié avant prélèvement à la source."
+        },
+        {
+          cas: "Montant net social (à partir de 2027)",
+          formule: "Brut − cotisations et contributions sociales salariales obligatoires + contributions patronales de complémentaire santé, prévoyance et retraite supplémentaire",
+          note: "Changement majeur au 01/01/2027 (décret n° 2026-1129). Sert de base au RSA et à la prime d’activité. Ne modifie pas le net versé."
+        },
+        {
+          cas: "Net imposable",
+          formule: "Net à payer avant impôt + CSG non déductible + CRDS",
+          note: "Base du prélèvement à la source et de la déclaration de revenus."
+        }
+      ],
+      objectifs: [
+        "Distinguer clairement brut, net à payer, net imposable et montant net social",
+        "Comprendre l’impact du changement 2027 sur le net social",
+        "Savoir lire ces montants sur le bulletin",
+        "Calculer ou vérifier les principaux nets selon la situation"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Net social inclut parts patronales santé/prévoyance dès 2027",
+        source: "Décret n° 2026-1129 du 02/12/2026 + sources BOSS",
+        others: "Taux cotisations salariales approximatif ~20-23 % selon situation"
+      },
+      warning: "À partir des rémunérations versées en janvier 2027, le montant net social augmente (inclusion des contributions patronales) sans changer le net versé. Informer les salariés concernés (impact possible sur RSA/prime d’activité).",
+      cas: "Un salarié à 2 500 € brut. Après cotisations salariales, net à payer avant impôt ≈ 1 980 €. En 2027, le net social sera légèrement supérieur à ce net si l’employeur verse une mutuelle/prévoyance.",
+      controles: [
+        "Cohérence entre brut, cotisations et nets",
+        "Application correcte de la nouvelle règle net social 2027",
+        "Distinction net imposable / net à payer",
+        "Prélèvement à la source bien calculé"
+      ],
+      erreurs: [
+        "Confondre net social et net à payer",
+        "Oublier d’intégrer les contributions patronales dans le net social à partir de 2027",
+        "Mal calculer le net imposable (CSG non déductible + CRDS)"
+      ],
+      exercice: "Explique la différence entre net à payer et montant net social à partir de 2027, et pourquoi le net social peut être plus élevé que le net versé."
+    }
   },
   {
     id: "05",
