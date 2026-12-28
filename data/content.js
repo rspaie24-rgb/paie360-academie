@@ -379,7 +379,59 @@ export const courses = [
     level: "Débutant",
     duration: "45 min",
     status: "À valider",
-    description: "ICCP, documents de sortie, FCTU et DSN."
+    description: "ICCP, documents de sortie, FCTU et DSN.",
+    content: {
+      pourquoi: "La fin de contrat nécessite de solder tous les droits du salarié (congés non pris, salaire du dernier mois, primes, etc.) et de lui remettre les documents officiels. L’ICCP (Indemnité Compensatrice de Congés Payés) existe pour indemniser les congés acquis mais non pris.",
+      pourquoiChange: "Les règles de calcul de l’ICCP sont stables (comparaison dixième / maintien). Les obligations documentaires évoluent (ex. attestation France Travail / document d’assurance chômage simplifié à partir de 2027).",
+      roleBulletin: "Le bulletin de sortie (solde de tout compte) reprend le dernier salaire, l’ICCP, les éventuelles indemnités de rupture, et les cotisations associées.",
+      apparition: "Ligne spécifique « Indemnité compensatrice de congés payés » ou « Solde de tout compte ». Documents séparés : certificat de travail, reçu pour solde de tout compte, attestation employeur / document d’assurance chômage.",
+      formules: [
+        {
+          cas: "ICCP – Règle du dixième",
+          formule: "ICCP = (Rémunération brute de la période de référence ÷ 10) × (jours non pris / jours acquis)",
+          note: "Même principe que l’indemnité de congés. Période de référence classique : 1er juin au 31 mai."
+        },
+        {
+          cas: "ICCP – Maintien de salaire",
+          formule: "ICCP = Salaire que le salarié aurait perçu s’il avait pris les jours restants",
+          note: "On compare les deux méthodes et on verse le montant le plus favorable."
+        },
+        {
+          cas: "Documents obligatoires",
+          formule: "Certificat de travail + Reçu pour solde de tout compte + Attestation employeur / document d’assurance chômage + Dernier bulletin",
+          note: "À remettre à la fin du contrat. Évolution 2027 : France Travail mettra le document d’assurance chômage à disposition directement (à partir de juillet 2027)."
+        }
+      ],
+      objectifs: [
+        "Calculer correctement l’ICCP (comparaison des deux méthodes)",
+        "Connaître les documents de fin de contrat obligatoires",
+        "Comprendre le rôle de la DSN / FCTU en sortie",
+        "Éviter les erreurs courantes sur le solde de tout compte"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Règles ICCP stables • Évolutions documentaires 2027",
+        source: "Code du travail + Service-Public + décrets 2026",
+        others: "ICCP : dixième vs maintien le plus favorable • Documents de sortie obligatoires"
+      },
+      warning: "Toujours comparer dixième et maintien pour l’ICCP. Attention aux évolutions 2027 sur l’attestation employeur (document d’assurance chômage). Vérifier la cohérence avec la DSN de fin de contrat.",
+      cas: "Un salarié sort avec 10 jours de congés non pris. On calcule le dixième et le maintien, puis on verse le plus élevé sur le bulletin de sortie.",
+      controles: [
+        "Calcul ICCP (deux méthodes comparées)",
+        "Documents remis (certificat, solde de tout compte, attestation)",
+        "DSN de fin de contrat correcte",
+        "Cohérence des sommes versées",
+        "Respect des délais de remise"
+      ],
+      erreurs: [
+        "Ne pas comparer les deux méthodes pour l’ICCP",
+        "Oublier un document obligatoire",
+        "Mal déclarer la fin de contrat en DSN",
+        "Confondre ICCP et indemnité de rupture"
+      ],
+      exercice: "Un salarié a acquis 15 jours de congés et en a pris 5. Explique comment calculer son ICCP et quels documents tu dois lui remettre."
+    }
   }
 ];
 
