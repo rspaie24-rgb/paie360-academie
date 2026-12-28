@@ -71,7 +71,64 @@ export const courses = [
     level: "Débutant",
     duration: "45 min",
     status: "À valider",
-    description: "Assiettes, taux, cotisations salariales et patronales."
+    description: "Assiettes, taux, cotisations salariales et patronales.",
+    content: {
+      pourquoi: "Les cotisations sociales financent la protection sociale : assurance maladie, retraite de base, allocations familiales, chômage, etc. Elles sont prélevées sur le salaire (part salariale) et à la charge de l’employeur (part patronale). Elles permettent de mutualiser les risques et d’assurer des prestations.",
+      pourquoiChange: "Les taux changent pour plusieurs raisons : lois de financement de la Sécurité sociale (LFSS), décrets, réformes (ex. suppression des taux réduits maladie/famille en 2026), évolution des besoins de financement, ou ajustements liés au SMIC/PASS. Certains taux sont stables, d’autres évoluent annuellement ou en cours d’année.",
+      roleBulletin: "Les cotisations apparaissent en lignes distinctes sur le bulletin (salariales déduites du brut pour obtenir le net, patronales non visibles par le salarié mais déclarées). Elles se divisent en plafonnées (limitées au PMSS) et déplafonnées (sur la totalité).",
+      apparition: "Bloc cotisations salariales (vieillesse plafonnée 6,90 %, déplafonnée 0,40 %, CSG/CRDS, etc.) et bloc patronales. L’assiette est le brut (ou brut abattu pour CSG/CRDS). Le résultat influence le net à payer et le coût employeur.",
+      formules: [
+        {
+          cas: "Vieillesse plafonnée (2027)",
+          formule: "Assiette plafonnée (min(brut, PMSS proratisé)) × 6,90 % (salarié) + 8,55 % (employeur)",
+          note: "Taux total 15,45 %. Limité au PMSS (4 075 € annoncé). Source : LégiSocial / Urssaf."
+        },
+        {
+          cas: "Vieillesse déplafonnée",
+          formule: "Brut total × 0,40 % (salarié) + 2,11 % (employeur)",
+          note: "Sur la totalité de la rémunération."
+        },
+        {
+          cas: "CSG / CRDS",
+          formule: "(Brut × 98,25 % dans la limite de 4 PASS) × 9,70 % (dont 6,80 % déductible + 2,40 % non déductible + 0,50 % CRDS)",
+          note: "Abattement de 1,75 % sur l’assiette dans la limite de 4 PASS."
+        },
+        {
+          cas: "Maladie / Allocations familiales (employeur)",
+          formule: "Brut total × 13 % (maladie) ou 5,25 % (allocations familiales)",
+          note: "Taux plein depuis 2026 (fin des taux réduits absorbés par la RGDU)."
+        }
+      ],
+      objectifs: [
+        "Comprendre le rôle des cotisations sociales dans le financement de la protection sociale",
+        "Distinguer cotisations salariales et patronales, plafonnées et déplafonnées",
+        "Savoir pourquoi et comment les taux évoluent",
+        "Maîtriser le calcul selon l’assiette et la situation du salarié"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Taux principaux stables ou en évolution selon LFSS",
+        source: "LégiSocial / Urssaf (données 2027)",
+        others: "Vieillesse plafonnée : 6,90 % sal. / 8,55 % pat. • Déplafonnée : 0,40 % / 2,11 % • CSG/CRDS : 9,70 %"
+      },
+      warning: "Les taux 2027 sont basés sur les sources disponibles au 28/12/2026. Vérifier la publication officielle de la LFSS 2027 et les barèmes Urssaf avant application. Toujours contrôler le logiciel de paie.",
+      cas: "Un salarié à 3 500 € brut (sous PMSS) : vieillesse plafonnée calculée sur 3 500 €. S’il gagne 5 000 €, l’assiette plafonnée est limitée au PMSS proratisé.",
+      controles: [
+        "Assiette correcte (brut, prorata PMSS, abattement CSG)",
+        "Taux en vigueur pour la période",
+        "Distinction plafonné / déplafonné",
+        "Application de la RGDU le cas échéant",
+        "Cohérence avec la DSN"
+      ],
+      erreurs: [
+        "Appliquer un taux réduit maladie/famille après 2025",
+        "Oublier le plafond sur les cotisations plafonnées",
+        "Mal calculer l’assiette CSG (abattement 1,75 %)",
+        "Confondre part salariale et patronale"
+      ],
+      exercice: "Calcule les cotisations vieillesse plafonnée et déplafonnée pour un salarié à 4 500 € brut en mois complet (PMSS 4 075 €)."
+    }
   },
   {
     id: "03",
