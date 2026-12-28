@@ -252,7 +252,59 @@ export const courses = [
     level: "Débutant",
     duration: "30 min",
     status: "À valider",
-    description: "Heures supplémentaires, complémentaires et temps partiel."
+    description: "Heures supplémentaires, complémentaires et temps partiel.",
+    content: {
+      pourquoi: "Les heures supplémentaires (temps plein) et complémentaires (temps partiel) existent pour rémunérer le travail effectué au-delà de la durée contractuelle ou légale. Elles permettent d’adapter la charge de travail tout en protégeant le salarié (majoration) et en limitant les abus.",
+      pourquoiChange: "Les taux de majoration, plafonds d’heures, exonérations fiscales et sociales évoluent via le Code du travail, les accords de branche/entreprise, et les lois de finances (ex. plafond d’exonération d’impôt des heures supplémentaires/complémentaires).",
+      roleBulletin: "Elles apparaissent en lignes distinctes sur le bulletin (heures normales, heures majorées 10 %, 25 %, 50 %, etc.), avec l’impact sur le brut, les cotisations et le net.",
+      apparition: "Bloc heures / rémunération, souvent avec mention des majorations. Elles influencent le brut total, le net et peuvent ouvrir droit à des exonérations.",
+      formules: [
+        {
+          cas: "Heures supplémentaires (temps plein)",
+          formule: "Heures au-delà de 35 h/semaine (ou durée conventionnelle) × taux horaire × majoration (généralement +25 % de 36 à 43 h, +50 % au-delà)",
+          note: "Taux légaux par défaut. Peuvent être modifiés par accord. Contrepartie en repos possible."
+        },
+        {
+          cas: "Heures complémentaires (temps partiel)",
+          formule: "Heures au-delà du contrat × taux horaire × majoration (10 % jusqu’au 1/10e de la durée contractuelle, puis 25 % jusqu’au 1/3e si accord)",
+          note: "Plafond légal : 1/10e sans accord, jusqu’à 1/3 avec accord. Ne pas atteindre la durée légale (requalification)."
+        },
+        {
+          cas: "Salaire à temps partiel",
+          formule: "Salaire temps plein × (durée contractuelle / durée légale ou conventionnelle)",
+          note: "Ou taux horaire × heures contractuelles. SMIC proratisé."
+        }
+      ],
+      objectifs: [
+        "Distinguer heures supplémentaires et complémentaires",
+        "Connaître les majorations légales et les plafonds",
+        "Savoir calculer la rémunération selon la situation (temps plein / partiel)",
+        "Identifier les exonérations et contrôles associés"
+      ],
+      values: {
+        pass: "48 900 €",
+        pmss: "4 075 €",
+        increase: "Majorations et exonérations selon textes en vigueur",
+        source: "Code du travail + accords de branche / BOSS",
+        others: "HS : +25 % / +50 % • HC : +10 % / +25 % • Plafond exonération IR : 7 500 € (sous réserve évolutions)"
+      },
+      warning: "Vérifier les accords de branche/entreprise pour les taux et plafonds exacts. Attention au risque de requalification en temps plein si trop d’heures complémentaires. Contrôler les exonérations sociales et fiscales.",
+      cas: "Un temps partiel à 24 h/semaine. 2 heures complémentaires sont majorées à 10 %. Au-delà du dixième, passage à 25 % (dans la limite autorisée).",
+      controles: [
+        "Durée contractuelle et heures réellement effectuées",
+        "Application des bonnes majorations",
+        "Respect des plafonds (complémentaires)",
+        "Exonérations correctement appliquées",
+        "Cohérence avec la DSN"
+      ],
+      erreurs: [
+        "Confondre heures supplémentaires et complémentaires",
+        "Appliquer une majoration incorrecte",
+        "Dépasser le plafond d’heures complémentaires sans accord",
+        "Oublier l’impact sur les cotisations et l’exonération"
+      ],
+      exercice: "Un salarié à temps partiel (20 h/semaine) effectue 3 heures complémentaires dans le mois. Explique le calcul de la majoration et le plafond applicable."
+    }
   },
   {
     id: "06",
