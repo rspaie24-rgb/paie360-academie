@@ -19,6 +19,7 @@ export default async function RootLayout({ children }) {
               <a href="/equipe">{me.role==='admin'?'Administration':'Espace formateur'}</a>
               {me.role==='admin'&&<a href="/equipe#invitation">Messagerie et invitations</a>}
               {me.role==='admin'&&<a href="/demandes">Inscriptions</a>}
+              {me.role==='admin'&&<a href="/stripe-test">Paiements et factures</a>}
               <a href="/planning">Séances</a>
               <a href="/documents">Documents et présences</a>
               <a href="/videos">{me.role==='admin'?'Gérer les vidéos':'Vidéos'}</a>
