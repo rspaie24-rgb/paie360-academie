@@ -4,6 +4,7 @@ import {request} from '../account'
 import {levels,preferences,stages} from '../inscription/options'
 
 export default function Inbox(){
+ useEffect(()=>{if(new URLSearchParams(location.search).get('statut')==='new')filter('new')},[])
  const [items,set]=useState(null),[stage,filter]=useState(''),[formula,choose]=useState(''),[error,warn]=useState(''),[busy,wait]=useState(false),[code,show]=useState(null)
  async function refresh(){
   try{set(await request('enrolment',{op:'list'}));warn('')}

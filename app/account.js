@@ -1,6 +1,7 @@
 'use client'
 import {useEffect,useState} from 'react'
 import list from '../data/index.json'
+import Overview from './equipe/overview'
 
 export async function request(action,fields={}){
  const r=await fetch('/api/compte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...fields}),keepalive:true})
@@ -51,6 +52,8 @@ export function Import({email}){
  <button className="btn" disabled={info==='Import en cours…'} onClick={transfer}>Importer les activités manquantes</button>{info}</details>}</div>
 }
 export function Team({admin}){
+ const [search,find]=useState(''),[role,filter]=useState('')
+ const [status,choose]=useState('')
  const [rows,set]=useState(null),[notice,msg]=useState(''),[code,show]=useState(''),[busy,wait]=useState(false)
  async function load(){try{set(await request('roster'))}catch{msg('Liste indisponible. Reconnectez-vous.')}}
  useEffect(()=>{load()},[])
@@ -61,10 +64,11 @@ export function Team({admin}){
   catch{msg('Création impossible. Vérifiez si ce compte existe déjà.')}
   wait(false)
  }
+ const visible=rows?.filter(p=>(!role||p.role===role)&&(!status||p.active===(status==='active'))&&p.email.toLowerCase().includes(search.trim().toLowerCase()))
  return <div className="container"><h1>{admin?'Administration':'Espace formateur'}</h1>
- <a className="btn" href="/planning">{admin?"Gérer les promotions et les séances":"Mon planning"}</a>
+ {admin?<Overview people={rows} request={request}/>:<a className="btn" href="/planning">Mon planning</a>}
  {admin&&<p><a href="/demandes">Gérer les demandes d’inscription →</a></p>}
- {admin&&<form className="unit account" onSubmit={invite}>
+ {admin&&<form id="invitation" className="unit account" onSubmit={invite}>
  <h2>Ouvrir un accès</h2>
  <label>Adresse e-mail<input required type="email" name="email"/></label>
  <label>Profil<select name="role"><option value="eleve">Élève</option><option value="formateur">Formateur</option></select></label>
@@ -73,9 +77,14 @@ export function Team({admin}){
  {code&&<div className="feedback"><strong>{code}</strong><p>Aucun e-mail automatique. Copiez le code avant de quitter la page.</p><button type="button" onClick={()=>show('')}>Masquer</button></div>}</form>}
  {notice&&<p role="alert">{notice}</p>}
  <p><a href="/documents">Convocations, présences et suivi qualité →</a></p>
- <h2>{admin?'Comptes activés':'Suivi des élèves'}</h2>
+ <h2 id="comptes">{admin?'Gestion des comptes':'Suivi des élèves'}</h2>
+ <div className="filters">
+ <input type="search" aria-label="Rechercher par e-mail" placeholder="Rechercher par e-mail" value={search} onChange={e=>find(e.target.value)}/>
+ {admin&&<><select aria-label="Profil du compte" value={role} onChange={e=>filter(e.target.value)}><option value="">Tous les profils</option><option value="eleve">Élèves</option><option value="formateur">Formateurs</option><option value="admin">Administrateurs</option></select>
+ <select aria-label="État du compte" value={status} onChange={e=>choose(e.target.value)}><option value="">Tous les états</option><option value="active">Actifs</option><option value="inactive">Suspendus</option></select></>}
+ </div>
  <p>Résultats pédagogiques déclaratifs. Les autoévaluations sont distinctes des quiz.</p>
- {!rows?'Chargement…':rows.length===0?'Aucun élève actif.':rows.map(p=><details className="unit" key={p.id}><summary>{p.email} · {p.role==='eleve'?'Élève':p.role} · {p.active?'Actif':'Suspendu'}</summary>
+ {!rows?(notice?'':'Chargement…'):visible.length===0?'Aucun compte correspondant.':visible.map(p=><details className="unit" key={p.id}><summary>{p.email} · {p.role==='eleve'?'Élève':p.role} · {p.active?'Actif':'Suspendu'}</summary>
  {p.role==='eleve'&&<><p>{p.progress.filter(a=>a.done).length} / {list.length} activités terminées</p>
  {p.progress.map(a=>{const x=list.find(x=>x.id===a.activity);return x?<div className="row" key={a.activity}>{x.type==='Quiz'?x.group:x.title} · {a.score!=null?(x.type==='Quiz'?'Quiz ':'Autoévaluation ')+a.score.toFixed(1)+'/20':a.done?'Terminé':'En cours'}</div>:null})}
  </>}
