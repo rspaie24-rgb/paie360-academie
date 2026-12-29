@@ -92,3 +92,10 @@ button:disabled{opacity:.55;cursor:default}
 .filters input{flex-basis:100%}
 }
 
+.watch td:first-child span{display:inline-block;font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.watch .confirmed{background:#def4e7;color:#155337}
+.watch .pending{background:#fff0c9;color:#764600}
+.watch td a{display:block;margin-bottom:6px}
+.watch details{margin-top:8px}
+.watch td{overflow-wrap:anywhere}
+.watch table{min-width:745px}

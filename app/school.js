@@ -103,7 +103,7 @@ export function Lesson({page:p}){
  {siblings.map(x=><Link aria-current={p.id===x.id?'page':undefined} href={url(x)} key={x.id}>{all?.[x.id]?.done?'✓ ':''}{x.title}</Link>)}</aside>
  <div className="lesson">
  <div className="sub">{p.group}　/　{pos+1} sur {list.length}</div>
- {p.id==='veille'?<Watch archive={p.body}/>:p.body?<div className="material" dangerouslySetInnerHTML={{__html:p.body}}/>:<><h1>{p.title}</h1><p>{p.objective||p.minutes+' min · '+total+' points · objectif 70 %'}</p></>}
+ {p.id==='veille'?<Watch/>:p.body?<div className="material" dangerouslySetInnerHTML={{__html:p.body}}/>:<><h1>{p.title}</h1><p>{p.objective||p.minutes+' min · '+total+' points · objectif 70 %'}</p></>}
  {error&&<p role="alert">Stockage indisponible. Vos résultats ne seront pas conservés.</p>}
  {all&&<section className="practice">
  {questions.length>0?<><h2>{p.quiz?'Testez vos connaissances':questions.length===1?'À vous de jouer':'Épreuve écrite'}</h2>
@@ -127,4 +127,3 @@ export function Lesson({page:p}){
  <div className="step">{pos>0&&<Link href={url(list[pos-1])}>← Précédent</Link>}<Link href={list[pos+1]?url(list[pos+1]):'/espace'}>{list[pos+1]?.title||'Mes résultats'} →</Link></div>
  </div></div>
 }
-
