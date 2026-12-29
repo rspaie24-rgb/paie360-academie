@@ -11,4 +11,4 @@ export async function middleware(req){
  session(response.cookies,s)
  return response
 }
-export const config={matcher:['/lecon/:path*','/paie/:path*','/espace','/equipe','/catalogue','/api/compte','/']}
+export const config={matcher:['/lecon/:path*','/paie/:path*','/planning','/espace','/equipe','/catalogue','/api/compte','/']}

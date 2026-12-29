@@ -61,6 +61,7 @@ export function Team({admin}){
   wait(false)
  }
  return <div className="container"><h1>{admin?'Administration':'Espace formateur'}</h1>
+ <a className="btn" href="/planning">{admin?"Gérer les promotions et les séances":"Mon planning"}</a>
  {admin&&<form className="unit account" onSubmit={invite}>
  <h2>Ouvrir un accès</h2>
  <label>Adresse e-mail<input required type="email" name="email"/></label>

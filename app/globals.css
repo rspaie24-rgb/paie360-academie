@@ -121,3 +121,11 @@ button:disabled{opacity:.55;cursor:default}
 .account input,.account select{display:block;width:100%;margin-top:5px;border:1px solid var(--border);border-radius:8px;padding:11px;font:inherit;font-weight:400}
 .identity{padding-bottom:0}
 .unit summary{overflow-wrap:anywhere}
+.agenda .tools{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin:16px 0}
+.agenda label{display:block;font-weight:600;margin:12px 0;min-width:0}
+.agenda input:not([type=checkbox]),.agenda select{display:block;font:inherit;font-weight:400;background:white;padding:10px;border:1px solid var(--border);border-radius:8px;width:100%;margin-top:5px}
+.agenda .tools label{margin:0;max-width:100%}
+.agenda h2{margin-top:24px}
+.agenda .unit{overflow-wrap:anywhere}
+.agenda .row{padding:10px 0;overflow-wrap:anywhere}
+.agenda .kicker{margin-bottom:7px}
