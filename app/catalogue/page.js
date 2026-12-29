@@ -1,2 +1,6 @@
+import {identity} from '../auth'
 import {Catalogue} from '../school'
-export default function Courses(){return <Catalogue/>}
+export default async function Courses(){
+ const me=await identity()
+ return <Catalogue preview={!!me&&me.role!=='eleve'}/>
+}

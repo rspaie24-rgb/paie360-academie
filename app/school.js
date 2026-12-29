@@ -9,7 +9,7 @@ import list from '../data/index.json'
 import {request} from './account'
 import {useRef} from 'react'
 let pending=Promise.resolve()
-function useRecord(id){
+function useRecord(id,preview=false){
  const [all,set]=useState(null)
  const [error,warn]=useState(false)
  const current=useRef(null)
@@ -22,6 +22,7 @@ function useRecord(id){
    pending=pending.then(()=>request('save',{activity:id,record})).then(()=>warn(false)).catch(()=>warn(true))
  }
  useEffect(()=>{
+   if(preview){current.current={};set({});return}
    let live=true
    pending.then(()=>request('read')).then(data=>{
      if(live){current.current=data;set(data)}
@@ -33,12 +34,13 @@ function useRecord(id){
    })
    window.addEventListener('pagehide',flush)
    return ()=>{live=false;flush();window.removeEventListener('pagehide',flush)}
- },[id])
+ },[id,preview])
  function save(change){
    const old=current.current
    const next={...old,last:id,[id]:{...old[id],...change}}
    current.current=next
    set(next)
+   if(preview)return
    clearTimeout(timer.current)
    timer.current=setTimeout(flush,400)
    if(!change.answers||change.done!==undefined)flush()
@@ -80,8 +82,8 @@ export function Dashboard({home,guest=false}){
  </>}
  </div></>
 }
-export function Catalogue(){
- const [all]=useRecord()
+export function Catalogue({preview}){
+ const [all]=useRecord(null,preview)
  const [type,filter]=useState('')
  useEffect(()=>{const id=new URLSearchParams(location.search).get('activite');const p=list.find(x=>x.id===id);if(p){if(id==='COT-01'||id==='BP-01')search(p.group);else filter(p.type)}},[])
  const [query,search]=useState('')
@@ -102,8 +104,8 @@ export function Catalogue(){
 }
 
 
-export function Lesson({page:p}){
- const [all,save,error]=useRecord(p.id)
+export function Lesson({page:p,preview}){
+ const [all,save,error]=useRecord(p.id,preview)
  const pos=list.findIndex(x=>x.id===p.id)
  const r=all?.[p.id]||{}, answers=r.answers||{},points=r.points||{}
  const questions=p.quiz||p.items||[]
@@ -143,11 +145,11 @@ export function Lesson({page:p}){
  <label>Mes points　<select disabled={r.done} value={points[i]??''} onChange={e=>save({points:{...points,[i]:e.target.value}})}><option value="">Choisir</option>{Array.from({length:(q.points||2)+1},(_,n)=><option key={n}>{n}</option>)}</select> / {q.points||2}</label></div>)}
  </fieldset>
  })}
- {!r.checked?<button className="btn" disabled={!ready} onClick={submit}>{p.quiz?'Corriger le quiz':'Voir le corrigé'}</button>:!r.done?<button className="btn" disabled={!questions.every((_,i)=>!!points[i])} onClick={grade}>Enregistrer mon autoévaluation</button>:null}
+ {!r.checked?<button className="btn" disabled={!ready} onClick={submit}>{p.quiz?'Corriger le quiz':'Voir le corrigé'}</button>:!r.done?<button className="btn" disabled={!questions.every((_,i)=>!!points[i])} onClick={grade}>{preview?'Tester la correction':'Enregistrer mon autoévaluation'}</button>:null}
  {r.done&&<h3 role="status">{p.quiz?'Note du quiz':'Autoévaluation'} · {mark(r.score)} · {r.score>=14?'Objectif atteint':'À retravailler'}</h3>}
  {r.checked&&<button className="retry" onClick={()=>save({checked:false,answers:{},points:{},done:false,score:null})}>Recommencer et effacer cette tentative</button>}
  </>:<button className="btn" onClick={()=>save({done:!r.done})}>{r.done?'✓ Lecture terminée · Annuler':'Marquer comme lu'}</button>}
  </section>}
- <div className="step">{pos>0&&<Link href={url(list[pos-1])}>← Précédent</Link>}<Link href={list[pos+1]?url(list[pos+1]):'/espace'}>{list[pos+1]?.title||'Mes résultats'} →</Link></div>
+ <div className="step">{pos>0&&<Link href={url(list[pos-1])}>← Précédent</Link>}<Link href={list[pos+1]?url(list[pos+1]):preview?'/equipe':'/espace'}>{list[pos+1]?.title||(preview?'Retour à l’équipe':'Mes résultats')} →</Link></div>
  </div></div>
 }

@@ -24,7 +24,7 @@ export function Login(){
  return <div className="container"><form onSubmit={submit} className="unit account">
  <div className="kicker">6SUCCESS ACADEMY</div>
  <h1>{first?'Activer mon compte':'Connexion'}</h1>
- <p>{first?'Utilisez le code personnel transmis par l’Académie.':'Retrouvez vos cours et votre progression.'}</p>
+ <p>{first?'Utilisez le code personnel transmis par l’Académie.':'Accédez à votre espace personnel.'}</p>
  <label>Adresse e-mail<input name="email" type="email" autoComplete="username" required/></label>
  {first&&<label>Code d’activation<input name="code" required autoComplete="one-time-code"/></label>}
  <label>{first?'Créer un mot de passe (12 caractères minimum)':'Mot de passe'}<input name="password" type="password" required minLength={first?12:1} maxLength={72} autoComplete={first?'new-password':'current-password'}/></label>
@@ -76,8 +76,9 @@ export function Team({admin}){
  <h2>{admin?'Comptes activés':'Suivi des élèves'}</h2>
  <p>Résultats pédagogiques déclaratifs. Les autoévaluations sont distinctes des quiz.</p>
  {!rows?'Chargement…':rows.length===0?'Aucun élève actif.':rows.map(p=><details className="unit" key={p.id}><summary>{p.email} · {p.role==='eleve'?'Élève':p.role} · {p.active?'Actif':'Suspendu'}</summary>
- <p>{p.progress.filter(a=>a.done).length} / {list.length} activités terminées</p>
+ {p.role==='eleve'&&<><p>{p.progress.filter(a=>a.done).length} / {list.length} activités terminées</p>
  {p.progress.map(a=>{const x=list.find(x=>x.id===a.activity);return x?<div className="row" key={a.activity}>{x.type==='Quiz'?x.group:x.title} · {a.score!=null?(x.type==='Quiz'?'Quiz ':'Autoévaluation ')+a.score.toFixed(1)+'/20':a.done?'Terminé':'En cours'}</div>:null})}
+ </>}
  {admin&&p.role!=='admin'&&<button className="retry" onClick={async()=>{try{await request('toggle',{id:p.id,active:!p.active});await load()}catch{msg('Modification impossible.')}}}>{p.active?'Suspendre cet accès':'Réactiver cet accès'}</button>}
  </details>)}</div>
 }

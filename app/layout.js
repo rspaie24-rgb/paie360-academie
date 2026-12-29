@@ -14,14 +14,22 @@ export default async function RootLayout({ children }) {
       <body>
         <header className="header">
           <div className="brand">6<span>Success</span> <small>ACADEMY</small></div>
-          <nav>
-            <a href="/">Accueil</a>
-            
-            <a href="/catalogue">Programme</a>
-            <a href="/lecon/veille">Veille</a>
-            {me?<><a href="/videos">Vidéos et replays</a><a href="/planning">Planning</a><a href="/documents">Documents</a><a href="/espace">Mon espace</a>
-            {me.role!=='eleve'&&<a href="/equipe">{me.role==='admin'?'Administration':'Espace formateur'}</a>}
-            <Logout/></>:<><a href="/inscription">Inscription</a><a href="/connexion">Connexion</a></>}
+          <nav aria-label="Navigation principale">
+            {me && me.role!=='eleve'?<>
+              <a href="/equipe">{me.role==='admin'?'Administration':'Espace formateur'}</a>
+              {me.role==='admin'&&<a href="/demandes">Inscriptions</a>}
+              <a href="/planning">Séances</a>
+              <a href="/documents">Documents et présences</a>
+              <a href="/videos">{me.role==='admin'?'Gérer les vidéos':'Vidéos'}</a>
+              <a href="/catalogue">Aperçu des cours</a>
+              <a href="/lecon/veille">Veille</a>
+            </>:<>
+              {me?<a href="/espace">Espace élève</a>:<a href="/">Accueil</a>}
+              <a href="/catalogue">Programme</a>
+              <a href="/lecon/veille">Veille</a>
+              {me?<><a href="/videos">Vidéos et replays</a><a href="/planning">Mon planning</a><a href="/documents">Mes documents</a></>:<><a href="/inscription">Inscription</a><a href="/connexion">Connexion</a></>}
+            </>}
+            {me&&<Logout/>}
           </nav>
         </header>
         <main>{children}</main>
