@@ -1,6 +1,6 @@
 'use client'
 import {useEffect,useState} from 'react'
-import {request} from '../account'
+import {request,Invitation} from '../account'
 import {levels,preferences,stages} from '../inscription/options'
 
 export default function Inbox(){
@@ -48,7 +48,7 @@ export default function Inbox(){
  <label>Statut　<select value={item.status} disabled={busy} onChange={e=>update(item,e.target.value)}>{Object.entries(stages).map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>
  {item.status==='accepted'&&<div><p>Après contrôle de l’identité, transmettez le code en privé. Une fois le compte activé, inscrivez l’élève depuis le <a href="/planning">planning</a>.</p>
  <button className="btn" disabled={busy} onClick={()=>invite(item)}>Générer le code élève</button>
- {code?.id===item.id&&<div className="feedback">Code à usage unique, valable 7 jours · <strong>{code.value}</strong><p>Aucun e-mail automatique. Copiez le code avant de quitter cette page.</p><button className="retry" onClick={()=>show(null)}>Masquer</button></div>}</div>}
+ {code?.id===item.id&&<Invitation email={item.email} code={code.value} close={()=>show(null)}/>}</div>}
  </details>)}
  </div>
 }

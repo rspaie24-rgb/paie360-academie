@@ -11,8 +11,44 @@ export async function request(action,fields={}){
 export function Logout(){
  return <button className="logout" onClick={async()=>{await request('logout');location.replace('/connexion')}}>Déconnexion</button>
 }
-export function Login(){
- const [first,mode]=useState(false),[error,message]=useState(''),[busy,wait]=useState(false)
+export function Invitation({email,code,close}){
+ const [notice,set]=useState('')
+ const subject='Votre accès à 6Success Academy'
+ const body=[
+  'Bonjour,','',
+  'Votre accès à 6Success Academy est prêt.',
+  '1. Ouvrez https://paie360-academie.vercel.app/connexion?activation=1',
+  '2. Saisissez votre adresse e-mail '+email+' et ce code personnel à usage unique :',
+  code,'',
+  '3. Créez un mot de passe de 12 caractères minimum et cliquez sur « Activer mon compte ».',
+  'Le code est valable 7 jours après sa création. Gardez-le confidentiel. Si le délai est dépassé, demandez un nouveau code à l’Académie.','',
+  'À bientôt,','6Success Academy'
+ ].join('\r\n')
+ async function copy(){
+  try{await navigator.clipboard.writeText(body);set('Invitation copiée. Collez-la dans votre messagerie.')}
+  catch{set('Sélectionnez le texte ci-dessous et copiez-le manuellement.')}
+ }
+ function compose(){
+  if(!/^[a-z0-9._+-]+@[a-z0-9.-]+$/i.test(email)){
+   set('Vérifiez le destinataire et utilisez la copie manuelle.')
+   return
+  }
+  window.location.href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+ }
+ return <div className="feedback" style={{overflowWrap:'anywhere'}}>
+  <strong>Invitation pour {email}</strong>
+  <p>Vérifiez le destinataire puis envoyez le message depuis votre messagerie. Aucun envoi automatique.</p>
+  <textarea aria-label="Message d’invitation" style={{width:'100%',boxSizing:'border-box'}} readOnly rows={9} value={body} onFocus={e=>e.target.select()}/>
+  <div className="filters">
+   <button type="button" className="btn" onClick={compose}>Préparer l’e-mail</button>
+   <button type="button" className="retry" onClick={copy}>Copier l’invitation</button>
+   <button type="button" className="retry" onClick={close}>Masquer le code</button>
+  </div>
+  <p role="status">{notice}</p>
+ </div>
+}
+export function Login({activation=false}){
+ const [first,mode]=useState(activation),[error,message]=useState(''),[busy,wait]=useState(false)
  async function submit(e){
   e.preventDefault()
   const data=Object.fromEntries(new FormData(e.currentTarget))
@@ -25,7 +61,7 @@ export function Login(){
  return <div className="container"><form onSubmit={submit} className="unit account">
  <div className="kicker">6SUCCESS ACADEMY</div>
  <h1>{first?'Activer mon compte':'Connexion'}</h1>
- <p>{first?'Utilisez le code personnel transmis par l’Académie.':'Accédez à votre espace personnel.'}</p>
+ <p>{first?'Saisissez le code de votre invitation. Si vous ne l’avez pas reçu, contactez l’Académie pour en demander un.':'Accédez à votre espace personnel.'}</p>
  <label>Adresse e-mail<input name="email" type="email" autoComplete="username" required/></label>
  {first&&<label>Code d’activation<input name="code" required autoComplete="one-time-code"/></label>}
  <label>{first?'Créer un mot de passe (12 caractères minimum)':'Mot de passe'}<input name="password" type="password" required minLength={first?12:1} maxLength={72} autoComplete={first?'new-password':'current-password'}/></label>
@@ -60,7 +96,7 @@ export function Team({admin}){
  async function invite(e){
   e.preventDefault();wait(true);show('');msg('')
   const fields=Object.fromEntries(new FormData(e.currentTarget))
-  try{const r=await request('invite',fields);show(fields.email+' · '+r.code)}
+  try{const r=await request('invite',fields);show({email:fields.email.trim(),value:r.code})}
   catch{msg('Création impossible. Vérifiez si ce compte existe déjà.')}
   wait(false)
  }
@@ -74,7 +110,7 @@ export function Team({admin}){
  <label>Profil<select name="role"><option value="eleve">Élève</option><option value="formateur">Formateur</option></select></label>
  <p>Le code à usage unique est valable 7 jours. Un nouveau code remplace le précédent pour cette adresse. Transmettez-le en privé après vérification de l’identité.</p>
  <button className="btn" disabled={busy}>Générer un code</button>
- {code&&<div className="feedback"><strong>{code}</strong><p>Aucun e-mail automatique. Copiez le code avant de quitter la page.</p><button type="button" onClick={()=>show('')}>Masquer</button></div>}</form>}
+ {code&&<Invitation email={code.email} code={code.value} close={()=>show('')}/>}</form>}
  {notice&&<p role="alert">{notice}</p>}
  <p><a href="/documents">Convocations, présences et suivi qualité →</a></p>
  <h2 id="comptes">{admin?'Gestion des comptes':'Suivi des élèves'}</h2>
