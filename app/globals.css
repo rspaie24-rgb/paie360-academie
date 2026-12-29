@@ -42,3 +42,18 @@ h2 { font-size: 28px; margin: 0 0 8px; }
 .big-number { font-size: 28px; font-weight: 800; color: var(--navy); }
 .muted-small { font-size: 13px; color: var(--muted); }
 .footer { background: var(--navy); color: #dce5f1; text-align: center; padding: 24px 5%; font-size: 13px; margin-top: 40px; }
+.header nav {flex-wrap:wrap;gap:6px 16px}
+.reader {display:flex;flex-direction:column;height:calc(100dvh - 70px);min-height:440px}
+.chapters,.documents {display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:9px 3%;background:white;font-size:14px}
+.chapters a {color:var(--navy);padding:5px 9px;border-radius:6px;text-decoration:none;font-weight:600}
+.chapters a:hover {background:#fff3d6}
+.chapters a[aria-current] {background:var(--navy);color:white}
+.documents {background:#f9f4e8;font-size:13px}
+.documents a {color:#185282}
+.documents a:last-child {margin-left:auto}
+.reader iframe {width:100%;border:0;flex:1;min-height:0}
+@media(max-width:850px){
+  .header:has(+ main .reader){position:static}
+  .reader {height:95dvh}
+  .chapters {gap:3px;font-size:13px}
+}

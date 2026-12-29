@@ -13,6 +13,7 @@ export default function RootLayout({ children }) {
           <div className="brand">6<span>Success</span> <small>ACADEMY</small></div>
           <nav>
             <a href="/">Accueil</a>
+            <a href="/paie-2027">Paie 2027</a>
             <a href="/catalogue">Formations</a>
             <a href="/actualites">Actualités</a>
             <a href="/espace">Mon espace</a>
@@ -20,7 +21,7 @@ export default function RootLayout({ children }) {
         </header>
         <main>{children}</main>
         <footer className="footer">
-          6Success Academy • V1 • Contenus en cours de validation réglementaire
+          6Success Academy • Contenus en cours de validation réglementaire
         </footer>
       </body>
     </html>

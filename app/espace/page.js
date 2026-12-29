@@ -9,7 +9,7 @@ export default function Espace() {
       </div>
       <div className="section">
         <h2>Mes formations</h2>
-        <p>Les formations achetées apparaîtront ici.</p>
+        <a className="btn" href="/paie-2027">La paie de A à Z — édition 2027</a>
       </div>
     </div>
   )
