@@ -1,0 +1,943 @@
+[
+  {
+    "id": "introduction",
+    "title": "Mode d’emploi",
+    "group": "Découvrir le parcours",
+    "type": "Lecture"
+  },
+  {
+    "id": "bulletin",
+    "title": "Bulletin pédagogique n° A001 — janvier 2027",
+    "group": "Découvrir le parcours",
+    "type": "Lecture"
+  },
+  {
+    "id": "M01-L01",
+    "title": "La paie, bien plus qu’un virement",
+    "group": "M01 · Découvrir la paie et son cadre juridique",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M01-L02",
+    "title": "Une courte histoire du bulletin de paie français",
+    "group": "M01 · Découvrir la paie et son cadre juridique",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M01-L03",
+    "title": "Hiérarchie des règles et veille",
+    "group": "M01 · Découvrir la paie et son cadre juridique",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M01-quiz",
+    "title": "Quiz · Débutant",
+    "group": "M01 · Découvrir la paie et son cadre juridique",
+    "type": "Quiz"
+  },
+  {
+    "id": "M02-L01",
+    "title": "Les mentions et les zones du bulletin",
+    "group": "M02 · Lire et construire un bulletin conforme",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M02-L02",
+    "title": "Ce qu’il est interdit de mentionner et les libellés à éviter",
+    "group": "M02 · Lire et construire un bulletin conforme",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M02-L03",
+    "title": "Remise, conservation et rectification",
+    "group": "M02 · Lire et construire un bulletin conforme",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M02-quiz",
+    "title": "Quiz · Débutant",
+    "group": "M02 · Lire et construire un bulletin conforme",
+    "type": "Quiz"
+  },
+  {
+    "id": "M03-L01",
+    "title": "Préparer une embauche",
+    "group": "M03 · Dossier salarié, embauche et temps de travail",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M03-L02",
+    "title": "Mensualisation, SMIC et minima",
+    "group": "M03 · Dossier salarié, embauche et temps de travail",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M03-L03",
+    "title": "Heures supplémentaires, complémentaires et forfaits",
+    "group": "M03 · Dossier salarié, embauche et temps de travail",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M03-L04",
+    "title": "Exonérations des heures supplémentaires et complémentaires",
+    "group": "M03 · Dossier salarié, embauche et temps de travail",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M03-quiz",
+    "title": "Quiz · Débutant",
+    "group": "M03 · Dossier salarié, embauche et temps de travail",
+    "type": "Quiz"
+  },
+  {
+    "id": "M04-L01",
+    "title": "Les éléments variables de paie",
+    "group": "M04 · Du salaire de base au brut",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M04-L02",
+    "title": "Proratiser le salaire et déduire une absence",
+    "group": "M04 · Du salaire de base au brut",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M04-L03",
+    "title": "Primes, avantages en nature et frais",
+    "group": "M04 · Du salaire de base au brut",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M04-L04",
+    "title": "Activité partielle et suspension du contrat",
+    "group": "M04 · Du salaire de base au brut",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M04-quiz",
+    "title": "Quiz · Débutant",
+    "group": "M04 · Du salaire de base au brut",
+    "type": "Quiz"
+  },
+  {
+    "id": "M05-L01",
+    "title": "PASS/PMSS et tranches",
+    "group": "M05 · Assiettes, plafond et cotisations sociales",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M05-L02",
+    "title": "Proratiser le plafond et régulariser en cumul",
+    "group": "M05 · Assiettes, plafond et cotisations sociales",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M05-L03",
+    "title": "Comprendre les familles de cotisations",
+    "group": "M05 · Assiettes, plafond et cotisations sociales",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M05-quiz",
+    "title": "Quiz · Intermédiaire",
+    "group": "M05 · Assiettes, plafond et cotisations sociales",
+    "type": "Quiz"
+  },
+  {
+    "id": "M06-L01",
+    "title": "CSG, CRDS et assiette spécifique",
+    "group": "M06 · Les quatre montants nets et le PAS",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M06-L02",
+    "title": "Net à payer, net fiscal et prélèvement à la source",
+    "group": "M06 · Les quatre montants nets et le PAS",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M06-L03",
+    "title": "Montant net social : évolution 2027",
+    "group": "M06 · Les quatre montants nets et le PAS",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M06-quiz",
+    "title": "Quiz · Intermédiaire",
+    "group": "M06 · Les quatre montants nets et le PAS",
+    "type": "Quiz"
+  },
+  {
+    "id": "M07-L01",
+    "title": "Acquisition et décompte des congés payés",
+    "group": "M07 · Congés payés, absences et compteurs",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M07-L02",
+    "title": "Acquisition pendant la maladie et report",
+    "group": "M07 · Congés payés, absences et compteurs",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M07-L03",
+    "title": "Indemniser les congés : dixième ou maintien",
+    "group": "M07 · Congés payés, absences et compteurs",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M07-quiz",
+    "title": "Quiz · Intermédiaire",
+    "group": "M07 · Congés payés, absences et compteurs",
+    "type": "Quiz"
+  },
+  {
+    "id": "M08-L01",
+    "title": "Calculer les IJSS maladie",
+    "group": "M08 · Maladie, IJSS, AT/MP et maintien de salaire",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M08-L02",
+    "title": "AT/MP, maternité et paternité : distinguer les règles",
+    "group": "M08 · Maladie, IJSS, AT/MP et maintien de salaire",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M08-L03",
+    "title": "Maintien, subrogation, prévoyance et garantie du net",
+    "group": "M08 · Maladie, IJSS, AT/MP et maintien de salaire",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M08-quiz",
+    "title": "Quiz · Intermédiaire",
+    "group": "M08 · Maladie, IJSS, AT/MP et maintien de salaire",
+    "type": "Quiz"
+  },
+  {
+    "id": "M09-L01",
+    "title": "Frais de transport, titres-restaurant et frais professionnels",
+    "group": "M09 · Remboursements, avantages, retenues et situations particulières",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M09-L02",
+    "title": "Acomptes, avances, trop-perçus et saisies",
+    "group": "M09 · Remboursements, avantages, retenues et situations particulières",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M09-L03",
+    "title": "Spécificités : apprentis, cadres, BTP, transport et DFS",
+    "group": "M09 · Remboursements, avantages, retenues et situations particulières",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M09-L04",
+    "title": "Alternance : établir le bulletin d’un apprenti",
+    "group": "M09 · Remboursements, avantages, retenues et situations particulières",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M09-quiz",
+    "title": "Quiz · Intermédiaire",
+    "group": "M09 · Remboursements, avantages, retenues et situations particulières",
+    "type": "Quiz"
+  },
+  {
+    "id": "M10-L01",
+    "title": "RGDU : principe, coefficient et assiette",
+    "group": "M10 · Allègements, régularisation et contrôle du coût",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M10-L02",
+    "title": "Prorata RGDU, FNAL et SMNP",
+    "group": "M10 · Allègements, régularisation et contrôle du coût",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M10-L03",
+    "title": "Régularisation progressive et coût employeur",
+    "group": "M10 · Allègements, régularisation et contrôle du coût",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M10-L04",
+    "title": "PPV et épargne salariale : traiter une prime sans substitution",
+    "group": "M10 · Allègements, régularisation et contrôle du coût",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M10-quiz",
+    "title": "Quiz · Expérimenté",
+    "group": "M10 · Allègements, régularisation et contrôle du coût",
+    "type": "Quiz"
+  },
+  {
+    "id": "M11-L01",
+    "title": "Fin de CDD et solde de tout compte",
+    "group": "M11 · Fin de contrat et solde de tout compte",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M11-L02",
+    "title": "Indemnités de licenciement et rupture conventionnelle",
+    "group": "M11 · Fin de contrat et solde de tout compte",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M11-L03",
+    "title": "Documents de sortie et France Travail",
+    "group": "M11 · Fin de contrat et solde de tout compte",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M11-quiz",
+    "title": "Quiz · Expérimenté",
+    "group": "M11 · Fin de contrat et solde de tout compte",
+    "type": "Quiz"
+  },
+  {
+    "id": "M12-L01",
+    "title": "DSN mensuelle et signalements",
+    "group": "M12 · DSN, échéances et comptabilisation",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M12-L02",
+    "title": "Contrôles DSN et régularisations",
+    "group": "M12 · DSN, échéances et comptabilisation",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M12-L03",
+    "title": "Calendrier social, OD et rapprochements",
+    "group": "M12 · DSN, échéances et comptabilisation",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M12-quiz",
+    "title": "Quiz · Expérimenté",
+    "group": "M12 · DSN, échéances et comptabilisation",
+    "type": "Quiz"
+  },
+  {
+    "id": "M13-L01",
+    "title": "Audit du bulletin de A à Z",
+    "group": "M13 · Audit de paie, veille 2027 et cas complexes",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M13-L02",
+    "title": "La veille 2027 : distinguer validé et en attente",
+    "group": "M13 · Audit de paie, veille 2027 et cas complexes",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M13-L03",
+    "title": "Gérer une reprise de portefeuille et expliquer la paie",
+    "group": "M13 · Audit de paie, veille 2027 et cas complexes",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M13-L04",
+    "title": "Étude de cas : convertir une demande client en procédure fiable",
+    "group": "M13 · Audit de paie, veille 2027 et cas complexes",
+    "minutes": 45,
+    "type": "Cours + exercice"
+  },
+  {
+    "id": "M13-quiz",
+    "title": "Quiz · Expérimenté",
+    "group": "M13 · Audit de paie, veille 2027 et cas complexes",
+    "type": "Quiz"
+  },
+  {
+    "id": "intro",
+    "title": "Repères 2027",
+    "group": "Approfondissements",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-01",
+    "title": "Assurance maladie, maternité, invalidité, décès (Sécurité sociale)",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-02",
+    "title": "Maladie supplémentaire de régime local Alsace-Moselle",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-03",
+    "title": "Mutuelle collective (frais de santé)",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-04",
+    "title": "Prévoyance incapacité, invalidité, décès",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-05",
+    "title": "Versement santé (chèque santé)",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-06",
+    "title": "Cotisation AT/MP",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-07",
+    "title": "Vieillesse plafonnée",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-08",
+    "title": "Vieillesse déplafonnée",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-09",
+    "title": "Agirc-Arrco tranche 1",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-10",
+    "title": "Agirc-Arrco tranche 2",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-11",
+    "title": "CEG tranche 1",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-12",
+    "title": "CEG tranche 2",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-13",
+    "title": "CET (contribution d’équilibre technique)",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-14",
+    "title": "Apec",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-15",
+    "title": "Retraite supplémentaire (PER obligatoire, garanties collectives)",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-16",
+    "title": "Allocations familiales",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-17",
+    "title": "CSA : contribution solidarité autonomie",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-18",
+    "title": "FNAL : fonds national d’aide au logement",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-19",
+    "title": "Assurance chômage",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-20",
+    "title": "AGS : garantie des salaires",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-21",
+    "title": "Contribution patronale au dialogue social",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-22",
+    "title": "CFP : contribution formation professionnelle",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-23",
+    "title": "CPF-CDD : contribution additionnelle 1 %",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-24",
+    "title": "Taxe d’apprentissage : part principale et solde",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-25",
+    "title": "CSA : contribution supplémentaire à l’apprentissage",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-26",
+    "title": "Versement mobilité (VM, VMA, VMRR)",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-27",
+    "title": "PEEC (participation effort construction)",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-28",
+    "title": "Forfait social",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-29",
+    "title": "Taxe sur les salaires",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-30",
+    "title": "Contributions conventionnelles / paritarisme / formation supplémentaire",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-31",
+    "title": "DOETH / OETH",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-32",
+    "title": "CSG déductible (revenus d’activité)",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-33",
+    "title": "CSG non déductible (activité)",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-34",
+    "title": "CRDS (contribution remboursement dette sociale)",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-35",
+    "title": "Prélèvements sur IJSS (CSG/CRDS revenus remplacement)",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-36",
+    "title": "RGDU réduction générale dégressive unique",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-37",
+    "title": "Réduction de cotisations salariales HS/HC",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-38",
+    "title": "Déduction forfaitaire patronale HS",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-39",
+    "title": "Contribution patronale rupture conventionnelle / mise à la retraite",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-40",
+    "title": "Prélèvement à la source (PAS)",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-41",
+    "title": "Frais professionnels, transport et titres-restaurant",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-42",
+    "title": "DFS : déduction forfaitaire spécifique pour frais",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-43",
+    "title": "PPV : prime de partage de la valeur",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-44",
+    "title": "Épargne salariale : intéressement, participation, abondement",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-45",
+    "title": "Avantages en nature, cadeaux et bons d’achat",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-46",
+    "title": "Indemnités de rupture : social, CSG et impôt",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "COT-47",
+    "title": "Acompte, avance, saisie, IJSS nettes et frais : lignes de net",
+    "group": "Fiches de cotisations",
+    "type": "Lecture"
+  },
+  {
+    "id": "matrix",
+    "title": "Matrices comparatives",
+    "group": "Approfondissements",
+    "type": "Lecture"
+  },
+  {
+    "id": "profiles",
+    "title": "Profils de salariés",
+    "group": "Approfondissements",
+    "type": "Lecture"
+  },
+  {
+    "id": "AT-01",
+    "title": "Table des plafonds 2027 et tranches",
+    "group": "Ateliers · PMSS / PASS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-02",
+    "title": "Entrée en cours de mois",
+    "group": "Ateliers · PMSS / PASS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-03",
+    "title": "Sortie en cours de mois et entrée-sortie",
+    "group": "Ateliers · PMSS / PASS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-04",
+    "title": "Absence entièrement non rémunérée",
+    "group": "Ateliers · PMSS / PASS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-05",
+    "title": "Temps partiel et heures complémentaires",
+    "group": "Ateliers · PMSS / PASS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-06",
+    "title": "Régularisation progressive sur deux mois",
+    "group": "Ateliers · PMSS / PASS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-07",
+    "title": "Cumul CSG et plafonds 4 et 8 PSS",
+    "group": "Ateliers · PMSS / PASS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-08",
+    "title": "Multi-employeurs, forfait jours réduit et mandat",
+    "group": "Ateliers · PMSS / PASS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-09",
+    "title": "Connaître les droits à IJSS maladie et les périodes de référence",
+    "group": "Ateliers · IJSS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-10",
+    "title": "Maladie : plafond mois par mois, brut et net",
+    "group": "Ateliers · IJSS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-11",
+    "title": "Maladie : activité discontinue et arrêt à cheval sur deux mois",
+    "group": "Ateliers · IJSS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-12",
+    "title": "AT/MP : avant et après le 1er novembre 2026",
+    "group": "Ateliers · IJSS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-13",
+    "title": "Maternité, paternité, adoption : plafond de référence",
+    "group": "Ateliers · IJSS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-14",
+    "title": "Congé supplémentaire de naissance",
+    "group": "Ateliers · IJSS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-15",
+    "title": "Maintien légal employeur : carence et ancienneté",
+    "group": "Ateliers · IJSS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-16",
+    "title": "Subrogation et absence : deux bulletins comparés",
+    "group": "Ateliers · IJSS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-17",
+    "title": "PAS des IJSS : règle des 60 jours et exceptions",
+    "group": "Ateliers · IJSS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-18",
+    "title": "Garantie du net et prévoyance",
+    "group": "Ateliers · IJSS",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-19",
+    "title": "Origine, périmètre et paramètres de la réforme 2026",
+    "group": "Ateliers · RGDU",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-20",
+    "title": "Calcul complet FNAL 0,10 % — voir chaque opération",
+    "group": "Ateliers · RGDU",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-21",
+    "title": "FNAL 0,50 % : comparaison",
+    "group": "Ateliers · RGDU",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-22",
+    "title": "Temps partiel et entrée/sortie / absences",
+    "group": "Ateliers · RGDU",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-23",
+    "title": "HS/HC et prime : référence et rémunération",
+    "group": "Ateliers · RGDU",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-24",
+    "title": "Régularisation cumulative et sortie",
+    "group": "Ateliers · RGDU",
+    "type": "Atelier"
+  },
+  {
+    "id": "AT-25",
+    "title": "CIBTP, SMNP et passage à 2027",
+    "group": "Ateliers · RGDU",
+    "type": "Atelier"
+  },
+  {
+    "id": "BP-01",
+    "title": "CDI non-cadre : salaire 3 000 €",
+    "group": "Bulletins détaillés",
+    "type": "Lecture"
+  },
+  {
+    "id": "BP-02",
+    "title": "CDI cadre : dépassement du PMSS et T2",
+    "group": "Bulletins détaillés",
+    "type": "Lecture"
+  },
+  {
+    "id": "BP-03",
+    "title": "Fin de CDD ordinaire : précarité et ICCP",
+    "group": "Bulletins détaillés",
+    "type": "Lecture"
+  },
+  {
+    "id": "BP-04",
+    "title": "Saisonnier : fin de saison et absence de CPF-CDD",
+    "group": "Bulletins détaillés",
+    "type": "Lecture"
+  },
+  {
+    "id": "BP-05",
+    "title": "Étudiant salarié : pas d’exonération sociale générale",
+    "group": "Bulletins détaillés",
+    "type": "Lecture"
+  },
+  {
+    "id": "BP-06",
+    "title": "Apprenti : contrat conclu après le 1er mars 2025",
+    "group": "Bulletins détaillés",
+    "type": "Lecture"
+  },
+  {
+    "id": "BP-07",
+    "title": "Apprenti : ancien régime (contrat conclu et débuté avant mars 2025)",
+    "group": "Bulletins détaillés",
+    "type": "Lecture"
+  },
+  {
+    "id": "BP-08",
+    "title": "Stagiaire conventionné : gratification au seuil",
+    "group": "Bulletins détaillés",
+    "type": "Lecture"
+  },
+  {
+    "id": "BP-09",
+    "title": "Stagiaire conventionné : gratification au-dessus de la franchise",
+    "group": "Bulletins détaillés",
+    "type": "Lecture"
+  },
+  {
+    "id": "BP-10",
+    "title": "Mandat social : présidence rémunérée SASU",
+    "group": "Bulletins détaillés",
+    "type": "Lecture"
+  },
+  {
+    "id": "EVAL-D",
+    "title": "Évaluation débutant — établir le brut",
+    "group": "Évaluations",
+    "minutes": 45,
+    "type": "Évaluation"
+  },
+  {
+    "id": "EVAL-I",
+    "title": "Évaluation intermédiaire — fiabiliser les bases et les droits",
+    "group": "Évaluations",
+    "minutes": 60,
+    "type": "Évaluation"
+  },
+  {
+    "id": "EVAL-E",
+    "title": "Épreuve finale — dossier complet et audit de janvier 2027",
+    "group": "Évaluations",
+    "minutes": 90,
+    "type": "Évaluation"
+  },
+  {
+    "id": "veille",
+    "title": "Veille 2027",
+    "group": "Références",
+    "type": "Lecture"
+  },
+  {
+    "id": "sources",
+    "title": "Sources des deux parcours",
+    "group": "Références",
+    "type": "Lecture"
+  }
+]
