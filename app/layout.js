@@ -15,7 +15,7 @@ export default function RootLayout({ children }) {
             <a href="/">Accueil</a>
             
             <a href="/catalogue">Programme</a>
-            <a href="/lecon/veille">Veille 2027</a>
+            <a href="/lecon/veille">Veille</a>
             <a href="/espace">Mon espace</a>
           </nav>
         </header>

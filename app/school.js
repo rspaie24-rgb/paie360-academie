@@ -1,4 +1,6 @@
 'use client'
+import Watch from './watch'
+
 import {useEffect,useState} from 'react'
 import Link from 'next/link'
 import list from '../data/index.json'
@@ -39,7 +41,7 @@ export function Dashboard({home}){
  const scored=list.filter(p=>all[p.id]?.score!=null)
  const auto=scored.filter(p=>p.type==='Quiz')
  return <>
- <section className="hero"><b>6SUCCESS ACADEMY　 /　 PAIE 2027</b>
+ <section className="hero"><b>6SUCCESS ACADEMY　 /　 PAIE</b>
  <h1>{home?'La paie de A à Z':'Mon espace'}</h1>
  <p>{home?'44 leçons et leurs exercices corrigés, 13 quiz et 25 ateliers de calcul. Entraînez-vous sur 10 bulletins détaillés avant de passer les trois évaluations.':next.title}</p>
  <div className="actions"><Link className="btn" href={url(next)}>{last?'Reprendre':'Commencer le parcours'} →</Link><Link className="btn secondary" href="/catalogue">Tout le programme</Link></div></section>
@@ -101,7 +103,7 @@ export function Lesson({page:p}){
  {siblings.map(x=><Link aria-current={p.id===x.id?'page':undefined} href={url(x)} key={x.id}>{all?.[x.id]?.done?'✓ ':''}{x.title}</Link>)}</aside>
  <div className="lesson">
  <div className="sub">{p.group}　/　{pos+1} sur {list.length}</div>
- {p.body?<div className="material" dangerouslySetInnerHTML={{__html:p.body}}/>:<><h1>{p.title}</h1><p>{p.objective||p.minutes+' min · '+total+' points · objectif 70 %'}</p></>}
+ {p.id==='veille'?<Watch archive={p.body}/>:p.body?<div className="material" dangerouslySetInnerHTML={{__html:p.body}}/>:<><h1>{p.title}</h1><p>{p.objective||p.minutes+' min · '+total+' points · objectif 70 %'}</p></>}
  {error&&<p role="alert">Stockage indisponible. Vos résultats ne seront pas conservés.</p>}
  {all&&<section className="practice">
  {questions.length>0?<><h2>{p.quiz?'Testez vos connaissances':questions.length===1?'À vous de jouer':'Épreuve écrite'}</h2>
