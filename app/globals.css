@@ -129,3 +129,15 @@ button:disabled{opacity:.55;cursor:default}
 .agenda .unit{overflow-wrap:anywhere}
 .agenda .row{padding:10px 0;overflow-wrap:anywhere}
 .agenda .kicker{margin-bottom:7px}
+.container a.enter{color:var(--ink)}
+.classroom .controls,.videos{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.classroom .controls button,.classroom input{border:1px solid var(--border);border-radius:8px;padding:10px 15px;background:white;font:inherit}
+.classroom .controls button.btn{background:var(--gold);font-weight:bold}
+.classroom input{flex:1;min-width:100px}
+.classroom figure{margin:0;flex:1 1 270px;max-width:100%;position:relative}
+.classroom video{display:block;width:100%;max-height:68vh;min-height:180px;background:var(--wash);border-radius:14px;border:1px solid var(--line)}
+.classroom figcaption{font-size:14px;font-weight:bold;padding:6px}
+.classroom{overflow-wrap:anywhere}
+.classroom h2{margin-top:22px}
+.classroom .controls button:hover{background:var(--goldSoft)}
+@media(max-width:600px){.classroom .controls button{padding:9px;font-size:14px}}

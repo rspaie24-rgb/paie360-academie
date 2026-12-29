@@ -29,6 +29,10 @@ export async function POST(req){
    session(jar,s)
    return out(await me.json())
  }
+ if(action==='classroom'&&token){
+   const r=await post('/functions/v1/classroom',{...body,token})
+   return out(await r.json(),r.status)
+ }
  if(!token||!['invite','toggle','roster','read','save','calendar','cohort','slot','cancel'].includes(action))return out({},401)
  if(['save','slot'].includes(action)&&!list.some(p=>p.id===body.activity))return out({},400)
  const r=await call(action,token,body)

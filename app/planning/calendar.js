@@ -51,7 +51,7 @@ export default function Calendar({role,today}){
      open(null)
      notify(kind==='cancel'?'Séance annulée.':kind==='slot'?'Séance enregistrée.':'Promotion enregistrée.')
      await load()
-   }catch(e){msg(e.message==='409'?'Conflit de planning. Un élève ou le formateur a déjà une séance à cette heure.':e.message==='422'?'Ce nom de promotion existe déjà.':'Enregistrement impossible. Vérifiez les informations et votre connexion.')}
+   }catch(e){msg(e.message==='409'?'Conflit de planning. Un élève ou le formateur a déjà une séance à cette heure.':e.message==='422'?'Ce nom de promotion existe déjà.':'Enregistrement impossible. Une séance déjà démarrée est verrouillée. Vérifiez les informations et votre connexion.')}
    finally{wait(false)}
  }
  const rows=groups.filter(g=>!filter||g.id===filter)
@@ -107,7 +107,7 @@ export default function Calendar({role,today}){
  <label>Mois<input type="month" value={month} onChange={e=>{select(e.target.value);if(e.target.value&&e.target.value<today.slice(0,7))history(true)}}/></label>
  <label><input type="checkbox" checked={past} onChange={e=>history(e.target.checked)}/> Inclure les jours passés</label>
  </div>
- <p className="box"><strong>{duration(total)}</strong> prévues hors pauses · Durée planifiée, présence non comptabilisée</p>
+ <p className="box"><strong>{duration(total)}</strong> prévues hors pauses · La présence se consulte dans chaque classe.</p>
  {!rows.length&&<p>Aucune séance pour cette sélection.</p>}
  {rows.map((s,i)=><div key={s.id}>
  {s.day!==rows[i-1]?.day&&<h3>{dayName(s.day)}</h3>}
@@ -115,6 +115,7 @@ export default function Calendar({role,today}){
  <div className="kicker">{s.group} · {s.cancelled?'ANNULÉE':duration(hours(s))}</div>
  <strong>{clock(s.first_min)} – {clock(s.last_min)}</strong>　<a href={'/lecon/'+s.activity}>{title(s.activity)}</a>
  {s.breaks.length>0&&<p>Pauses · {s.breaks.map(([a,b])=>clock(a)+' – '+clock(b)).join(' / ')}</p>}
+ {!s.cancelled&&<p><a className="btn enter" href={'/classe/'+s.id}>{s.day<today?'Consulter la présence':'Classe virtuelle et présence'}</a></p>}
  {admin&&!s.cancelled&&!edit&&<div><button className="retry" disabled={busy} onClick={()=>session(s)}>Modifier</button>
  <button className="retry" disabled={busy} onClick={()=>{if(confirm('Annuler cette séance pour toute la promotion ?'))save('cancel',{id:s.id})}}>Annuler la séance</button></div>}
  </article></div>)}
