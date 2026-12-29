@@ -105,11 +105,15 @@ export function Team({admin}){
  {admin?<Overview people={rows} request={request}/>:<a className="btn" href="/planning">Mon planning</a>}
  {admin&&<p><a href="/demandes">Gérer les demandes d’inscription →</a></p>}
  {admin&&<form id="invitation" className="unit account" onSubmit={invite}>
- <h2>Ouvrir un accès</h2>
+ <h2>Messagerie et invitations</h2>
+ <a className="btn" href="https://outlook.live.com/mail/0/inbox" target="_blank" rel="noopener noreferrer">Ouvrir ma messagerie Outlook ↗</a>
+ <p>Les messages et les réponses se trouvent dans Outlook. Pour écrire à un membre déjà inscrit, ouvrez sa fiche dans <a href="#comptes">Gestion des comptes</a>.</p>
+ <h3>Ouvrir un accès</h3>
+ <p>Choisissez le destinataire et son profil. Après la création du code, cliquez sur « Préparer l’e-mail » ou copiez l’invitation dans Outlook. Vous devrez ensuite cliquer sur « Envoyer » dans votre messagerie.</p>
  <label>Adresse e-mail<input required type="email" name="email"/></label>
  <label>Profil<select name="role"><option value="eleve">Élève</option><option value="formateur">Formateur</option></select></label>
  <p>Le code à usage unique est valable 7 jours. Un nouveau code remplace le précédent pour cette adresse. Transmettez-le en privé après vérification de l’identité.</p>
- <button className="btn" disabled={busy}>Générer un code</button>
+ <button className="btn" disabled={busy}>{busy?'Création…':'Créer l’invitation et son code'}</button>
  {code&&<Invitation email={code.email} code={code.value} close={()=>show('')}/>}</form>}
  {notice&&<p role="alert">{notice}</p>}
  <p><a href="/documents">Convocations, présences et suivi qualité →</a></p>
@@ -121,6 +125,7 @@ export function Team({admin}){
  </div>
  <p>Résultats pédagogiques déclaratifs. Les autoévaluations sont distinctes des quiz.</p>
  {!rows?(notice?'':'Chargement…'):visible.length===0?'Aucun compte correspondant.':visible.map(p=><details className="unit" key={p.id}><summary>{p.email} · {p.role==='eleve'?'Élève':p.role} · {p.active?'Actif':'Suspendu'}</summary>
+ {admin&&<p><a href={'mailto:'+encodeURIComponent(p.email).replace('%40','@')}>Écrire à ce membre par e-mail</a></p>}
  {p.role==='eleve'&&<><p>{p.progress.filter(a=>a.done).length} / {list.length} activités terminées</p>
  {p.progress.map(a=>{const x=list.find(x=>x.id===a.activity);return x?<div className="row" key={a.activity}>{x.type==='Quiz'?x.group:x.title} · {a.score!=null?(x.type==='Quiz'?'Quiz ':'Autoévaluation ')+a.score.toFixed(1)+'/20':a.done?'Terminé':'En cours'}</div>:null})}
  </>}

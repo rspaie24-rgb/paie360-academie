@@ -30,7 +30,7 @@ export default function Overview({people,request}){
     <a href="/demandes?statut=new">Nouvelles demandes<strong>{items??'…'}</strong></a>
     <a href="#comptes">Élèves actifs<strong>{count('eleve')}</strong></a>
     <a href="#comptes">Formateurs actifs<strong>{count('formateur')}</strong></a>
-    <a className="btn" href="#invitation">Ouvrir un accès</a>
+    <a className="btn" href="#invitation">Inviter un élève ou un formateur</a>
    </div>
    <div className="unit">
     <div className="filters"><h2>Séances en cours et à venir</h2><a href="/planning">Gérer le planning →</a></div>

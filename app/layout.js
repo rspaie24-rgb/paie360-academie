@@ -17,6 +17,7 @@ export default async function RootLayout({ children }) {
           <nav aria-label="Navigation principale">
             {me && me.role!=='eleve'?<>
               <a href="/equipe">{me.role==='admin'?'Administration':'Espace formateur'}</a>
+              {me.role==='admin'&&<a href="/equipe#invitation">Messagerie et invitations</a>}
               {me.role==='admin'&&<a href="/demandes">Inscriptions</a>}
               <a href="/planning">Séances</a>
               <a href="/documents">Documents et présences</a>
