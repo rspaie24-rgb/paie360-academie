@@ -115,7 +115,7 @@ export default function Calendar({role,today}){
  <div className="kicker">{s.group} · {s.cancelled?'ANNULÉE':duration(hours(s))}</div>
  <strong>{clock(s.first_min)} – {clock(s.last_min)}</strong>　<a href={'/lecon/'+s.activity}>{title(s.activity)}</a>
  {s.breaks.length>0&&<p>Pauses · {s.breaks.map(([a,b])=>clock(a)+' – '+clock(b)).join(' / ')}</p>}
- {!s.cancelled&&<p><a className="btn enter" href={'/classe/'+s.id}>{s.day<today?'Consulter la présence':'Classe virtuelle et présence'}</a></p>}
+ {!s.cancelled&&<p><a className="btn enter" href={'/classe/'+s.id}>{s.day<today?'Consulter la présence':'Classe virtuelle et présence'}</a>　<a href={'/documents?seance='+s.id}>Documents et qualité</a></p>}
  {admin&&!s.cancelled&&!edit&&<div><button className="retry" disabled={busy} onClick={()=>session(s)}>Modifier</button>
  <button className="retry" disabled={busy} onClick={()=>{if(confirm('Annuler cette séance pour toute la promotion ?'))save('cancel',{id:s.id})}}>Annuler la séance</button></div>}
  </article></div>)}

@@ -19,7 +19,7 @@ export default async function RootLayout({ children }) {
             
             <a href="/catalogue">Programme</a>
             <a href="/lecon/veille">Veille</a>
-            {me?<><a href="/videos">Vidéos et replays</a><a href="/planning">Planning</a><a href="/espace">Mon espace</a>
+            {me?<><a href="/videos">Vidéos et replays</a><a href="/planning">Planning</a><a href="/documents">Documents</a><a href="/espace">Mon espace</a>
             {me.role!=='eleve'&&<a href="/equipe">{me.role==='admin'?'Administration':'Espace formateur'}</a>}
             <Logout/></>:<a href="/connexion">Connexion</a>}
           </nav>

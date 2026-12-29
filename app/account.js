@@ -70,6 +70,7 @@ export function Team({admin}){
  <button className="btn" disabled={busy}>Générer un code</button>
  {code&&<div className="feedback"><strong>{code}</strong><p>Aucun e-mail automatique. Copiez le code avant de quitter la page.</p><button type="button" onClick={()=>show('')}>Masquer</button></div>}</form>}
  {notice&&<p role="alert">{notice}</p>}
+ <p><a href="/documents">Convocations, présences et suivi qualité →</a></p>
  <h2>{admin?'Comptes activés':'Suivi des élèves'}</h2>
  <p>Résultats pédagogiques déclaratifs. Les autoévaluations sont distinctes des quiz.</p>
  {!rows?'Chargement…':rows.length===0?'Aucun élève actif.':rows.map(p=><details className="unit" key={p.id}><summary>{p.email} · {p.role==='eleve'?'Élève':p.role} · {p.active?'Actif':'Suspendu'}</summary>
