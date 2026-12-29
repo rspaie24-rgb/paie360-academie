@@ -51,7 +51,7 @@ const groups=[...new Set(list.map(p=>p.group))]
 function Row({p,r}){
  return <Link className="row" href={url(p)}><span>{r?.done?'✓ ':''}{p.title}</span><small>{p.type} {p.minutes&&' · '+p.minutes+' min'} {r?.score!=null?' · '+mark(r.score):''}</small></Link>
 }
-export function Dashboard({home}){
+export function Dashboard({home,guest=false}){
  const [state]=useRecord()
  const all=state||{}
  const done=list.filter(p=>all[p.id]?.done).length
@@ -63,12 +63,14 @@ export function Dashboard({home}){
  <section className="hero"><b>6SUCCESS ACADEMY　 /　 PAIE</b>
  <h1>{home?'La paie de A à Z':'Mon espace'}</h1>
  <p>{home?'44 leçons et leurs exercices corrigés, 13 quiz et 25 ateliers de calcul. Entraînez-vous sur 10 bulletins détaillés avant de passer les trois évaluations.':next.title}</p>
- <div className="actions"><Link className="btn" href={url(next)}>{last?'Reprendre':'Commencer le parcours'} →</Link><Link className="btn secondary" href="/catalogue">Tout le programme</Link></div></section>
+ <div className="actions">{guest?<Link className="btn" href="/inscription">Demander une inscription →</Link>:<Link className="btn" href={url(next)}>{last?'Reprendre':'Commencer le parcours'} →</Link>}<Link className="btn secondary" href="/catalogue">Tout le programme</Link></div></section>
  <div className="container">
+ {guest?<><h2>Découvrir le parcours</h2><p>Consultez le programme pour choisir votre niveau. Les activités sont accessibles après activation de votre compte.</p></>:<>
  <h2>Ma progression</h2><progress value={done} max={list.length}/>
  <p>{done} / {list.length} activités terminées · {auto.length} / 13 quiz notés</p>
  <p className="sub">{state&&'last' in state?'Progression synchronisée avec votre compte.':'Connectez-vous pour retrouver votre progression sur vos appareils.'}</p>
- {home?<div className="cards">{[['Cours et exercices','M01-L01'],['Fiches de cotisations','COT-01'],['Ateliers de calcul','AT-01'],['Bulletins détaillés','BP-01'],['Quiz','M01-quiz'],['Évaluations','EVAL-D']].map(([label,id])=><Link className="card card-content shortcut" key={id} href={'/lecon/'+id}>{label} →</Link>)}</div>:<>
+ </>}
+ {home?<div className="cards">{[['Cours et exercices','M01-L01'],['Fiches de cotisations','COT-01'],['Ateliers de calcul','AT-01'],['Bulletins détaillés','BP-01'],['Quiz','M01-quiz'],['Évaluations','EVAL-D']].map(([label,id])=><Link className="card card-content shortcut" key={id} href={guest?'/catalogue?activite='+id:'/lecon/'+id}>{label} →</Link>)}</div>:<>
  <h2>Mes notes</h2>
  <p>Moyenne des quiz · {auto.length?mark(auto.reduce((s,p)=>s+all[p.id].score,0)/auto.length):'Aucun quiz terminé'}</p>
  {auto.map(p=><Row key={p.id} p={{...p,title:p.group}} r={all[p.id]}/>)}
@@ -81,9 +83,11 @@ export function Dashboard({home}){
 export function Catalogue(){
  const [all]=useRecord()
  const [type,filter]=useState('')
+ useEffect(()=>{const id=new URLSearchParams(location.search).get('activite');const p=list.find(x=>x.id===id);if(p){if(id==='COT-01'||id==='BP-01')search(p.group);else filter(p.type)}},[])
  const [query,search]=useState('')
  const match=list.filter(p=>(!type||type===p.type)&&(p.group+' '+p.title+' '+p.id).toLowerCase().includes(query.trim().toLowerCase()))
  return <div className="container"><h1>Programme de formation</h1>
+ {all&&!('last' in all)&&<p><a href="/inscription">Demander une inscription sans engagement →</a></p>}
  <div className="filters"><input aria-label="Rechercher" placeholder="Rechercher un cours, un thème…" value={query} onChange={e=>search(e.target.value)}/>
  <select aria-label="Activité" value={type} onChange={e=>filter(e.target.value)}><option value="">Toutes les activités</option>{[...new Set(list.map(p=>p.type))].map(t=><option key={t}>{t}</option>)}</select></div>
  {!match.length&&<p>Aucun résultat.</p>}

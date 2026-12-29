@@ -1,2 +1,6 @@
 import {Dashboard} from './school'
-export default function Home(){return <Dashboard home/>}
+import {identity} from './auth'
+export default async function Home(){
+ const me=await identity()
+ return <Dashboard home guest={!me}/>
+}

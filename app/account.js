@@ -30,6 +30,7 @@ export function Login(){
  <label>{first?'Créer un mot de passe (12 caractères minimum)':'Mot de passe'}<input name="password" type="password" required minLength={first?12:1} maxLength={72} autoComplete={first?'new-password':'current-password'}/></label>
  <button disabled={busy} className="btn">{busy?'Veuillez patienter…':first?'Activer mon compte':'Se connecter'}</button>
  <button disabled={busy} className="retry" type="button" onClick={()=>{mode(!first);message('')}}>{first?'Déjà inscrit ? Se connecter':'Première connexion ? Activer mon compte'}</button>
+ {!first&&<p>Pas encore de compte ? <a href="/inscription">Demander une inscription</a></p>}
  {error&&<p role="alert">{error}</p>}</form></div>
 }
 export function Import({email}){
@@ -62,6 +63,7 @@ export function Team({admin}){
  }
  return <div className="container"><h1>{admin?'Administration':'Espace formateur'}</h1>
  <a className="btn" href="/planning">{admin?"Gérer les promotions et les séances":"Mon planning"}</a>
+ {admin&&<p><a href="/demandes">Gérer les demandes d’inscription →</a></p>}
  {admin&&<form className="unit account" onSubmit={invite}>
  <h2>Ouvrir un accès</h2>
  <label>Adresse e-mail<input required type="email" name="email"/></label>

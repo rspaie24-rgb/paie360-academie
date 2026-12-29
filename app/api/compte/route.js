@@ -29,6 +29,10 @@ export async function POST(req){
    session(jar,s)
    return out(await me.json())
  }
+ if(action==='enrolment'&&(body.op==='submit'||token)){
+   const r=await post('/functions/v1/enrolment',{...body,token})
+   return out(await r.json(),r.status)
+ }
  if(action==='documents'&&token){
    const r=await post('/functions/v1/documents',{...body,token})
    return out(await r.json(),r.status)

@@ -183,3 +183,19 @@ button:disabled{opacity:.55;cursor:default}
  .paper thead{display:table-header-group}
  .paper table{font-size:10pt}
 }
+.enrol{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);align-items:start;max-width:1240px}
+.offer h1{font-size:clamp(36px,4vw,52px);line-height:1.1;margin:16px 0}
+.offer h2{font-size:23px;margin-top:30px}
+.offer ul{padding-left:22px}
+.offer li{margin-bottom:10px}
+.enrol .unit{margin:0;padding:clamp(18px,2.4vw,32px);border-top:6px solid var(--gold);scroll-margin-top:100px}
+.enrol label{display:block;font-weight:600;margin:14px 0}
+.enrol input:not([type=checkbox],[type=radio],[hidden]),.enrol select{display:block;border:1px solid var(--border);width:100%;padding:9px;border-radius:8px;font:inherit;font-weight:400;background:white;margin-top:4px}
+.enrol fieldset{margin-bottom:6px}
+.enrol .choice{padding:10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;margin:6px 0}
+.enrol .choice:has(:checked){background:var(--goldSoft);border-color:var(--border)}
+.enrol .btn{width:100%}
+.inbox .filters{margin:20px 0}
+.inbox .unit{overflow-wrap:anywhere}
+.inbox select{max-width:100%}
+@media(max-width:850px){.enrol{grid-template-columns:minmax(0,1fr)}}
