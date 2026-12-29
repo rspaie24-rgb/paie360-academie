@@ -1,3 +1,5 @@
+import {identity} from './auth'
+import {Logout} from './account'
 import './globals.css'
 
 export const metadata = {
@@ -5,7 +7,8 @@ export const metadata = {
   description: 'Plateforme de formation à la paie et à l’administration du personnel',
 }
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const me=await identity()
   return (
     <html lang="fr">
       <body>
@@ -16,7 +19,9 @@ export default function RootLayout({ children }) {
             
             <a href="/catalogue">Programme</a>
             <a href="/lecon/veille">Veille</a>
-            <a href="/espace">Mon espace</a>
+            {me?<><a href="/espace">Mon espace</a>
+            {me.role!=='eleve'&&<a href="/equipe">{me.role==='admin'?'Administration':'Espace formateur'}</a>}
+            <Logout/></>:<a href="/connexion">Connexion</a>}
           </nav>
         </header>
         <main>{children}</main>

@@ -99,3 +99,9 @@ button:disabled{opacity:.55;cursor:default}
 .watch details{margin-top:8px}
 .watch td{overflow-wrap:anywhere}
 .watch table{min-width:745px}
+.logout{color:white;background:transparent;font-size:14px;padding:0}
+.account{max-width:570px;margin:20px auto 36px;padding:clamp(18px,4vw,36px);overflow-wrap:anywhere}
+.account label{display:block;font-weight:600;margin:16px 0}
+.account input,.account select{display:block;width:100%;margin-top:5px;border:1px solid #aebccd;border-radius:8px;padding:11px;font:inherit;font-weight:400}
+.identity{padding-bottom:0}
+.unit summary{overflow-wrap:anywhere}

@@ -1,2 +1,7 @@
 import {Dashboard} from '../school'
-export default function Space(){return <Dashboard/>}
+import {requireMember} from '../auth'
+import {Import} from '../account'
+export default async function Page(){
+ const me=await requireMember()
+ return <><Import email={me.email}/><Dashboard/></>
+}

@@ -5,24 +5,42 @@ import {useEffect,useState} from 'react'
 import Link from 'next/link'
 import list from '../data/index.json'
 
-const key='academy-paie-2027-v1'
+import {request} from './account'
+import {useRef} from 'react'
+let pending=Promise.resolve()
 function useRecord(id){
  const [all,set]=useState(null)
  const [error,warn]=useState(false)
+ const current=useRef(null)
+ const timer=useRef(null)
+ function flush(){
+   if(!timer.current)return
+   clearTimeout(timer.current)
+   timer.current=null
+   const record=current.current[id]
+   pending=pending.then(()=>request('save',{activity:id,record})).then(()=>warn(false)).catch(()=>warn(true))
+ }
  useEffect(()=>{
-   function read(){
-     try{return JSON.parse(localStorage.getItem(key))||{}}catch{warn(true);return {}}
-   }
-   set(read())
-   const sync=()=>set(read())
-   window.addEventListener('storage',sync)
-   window.addEventListener('pageshow',sync)
-   return ()=>{window.removeEventListener('storage',sync);window.removeEventListener('pageshow',sync)}
+   let live=true
+   pending.then(()=>request('read')).then(data=>{
+     if(live){current.current=data;set(data)}
+   }).catch(err=>{
+     if(live){
+       if(!id||id==='veille')set({})
+       if(id&&id!=='veille')warn(true)
+     }
+   })
+   window.addEventListener('pagehide',flush)
+   return ()=>{live=false;flush();window.removeEventListener('pagehide',flush)}
  },[id])
  function save(change){
-   const next={...all,last:id,[id]:{...all[id],...change}}
+   const old=current.current
+   const next={...old,last:id,[id]:{...old[id],...change}}
+   current.current=next
    set(next)
-   try{localStorage.setItem(key,JSON.stringify(next))}catch{warn(true)}
+   clearTimeout(timer.current)
+   timer.current=setTimeout(flush,400)
+   if(!change.answers||change.done!==undefined)flush()
  }
  return [all,save,error]
 }
@@ -48,7 +66,7 @@ export function Dashboard({home}){
  <div className="container">
  <h2>Ma progression</h2><progress value={done} max={list.length}/>
  <p>{done} / {list.length} activités terminées · {auto.length} / 13 quiz notés</p>
- <p className="sub">Vos réponses et vos notes sont enregistrées uniquement dans ce navigateur sur cet appareil.</p>
+ <p className="sub">{state&&'last' in state?'Progression synchronisée avec votre compte.':'Connectez-vous pour retrouver votre progression sur vos appareils.'}</p>
  {home?<div className="cards">{[['Cours et exercices','M01-L01'],['Fiches de cotisations','COT-01'],['Ateliers de calcul','AT-01'],['Bulletins détaillés','BP-01'],['Quiz','M01-quiz'],['Évaluations','EVAL-D']].map(([label,id])=><Link className="card card-content shortcut" key={id} href={'/lecon/'+id}>{label} →</Link>)}</div>:<>
  <h2>Mes notes</h2>
  <p>Moyenne des quiz · {auto.length?mark(auto.reduce((s,p)=>s+all[p.id].score,0)/auto.length):'Aucun quiz terminé'}</p>
@@ -104,8 +122,8 @@ export function Lesson({page:p}){
  <div className="lesson">
  <div className="sub">{p.group}　/　{pos+1} sur {list.length}</div>
  {p.id==='veille'?<Watch/>:p.body?<div className="material" dangerouslySetInnerHTML={{__html:p.body}}/>:<><h1>{p.title}</h1><p>{p.objective||p.minutes+' min · '+total+' points · objectif 70 %'}</p></>}
- {error&&<p role="alert">Stockage indisponible. Vos résultats ne seront pas conservés.</p>}
- {all&&<section className="practice">
+ {error&&<p role="alert">Synchronisation impossible. Vérifiez votre connexion avant de poursuivre.</p>}
+ {all&&(p.id!=='veille'||'last' in all)&&<section className="practice">
  {questions.length>0?<><h2>{p.quiz?'Testez vos connaissances':questions.length===1?'À vous de jouer':'Épreuve écrite'}</h2>
  <p>{p.quiz?'Une réponse par question. Note automatique sur 20.':'Rédigez vos réponses avant de consulter le corrigé, puis attribuez-vous les points.'}</p>
  {questions.map((q,i)=>{
