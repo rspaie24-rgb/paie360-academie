@@ -1,6 +1,8 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import {request} from '../../account'
+import Studio from '../../videos/studio'
+import {Library} from '../../videos/library'
 import {network} from './network'
 import courses from '../../../data/index.json'
 
@@ -144,6 +146,7 @@ export default function Classroom({id}){
  <form className="controls" onSubmit={e=>{e.preventDefault();const input=e.target.elements.message;const value=input.value.trim();if(!value)return;if(mesh.current?.chat(value)){log('Moi',value);input.value='';note('')}else note('Aucun autre participant connecté au chat.') }}>
  <input aria-label="Message" name="message" maxLength="600" placeholder="Votre message" required/><button className="btn">Envoyer</button></form></div>
  </>}
+ {!d.host&&<Library slot={id}/>}
  <h2>{d.host?'Feuille de présence':'Ma présence'}</h2>
  <p className="small">Temps de connexion constaté pendant le cours avec le formateur, hors pauses. Ce relevé technique ne certifie pas la participation. Une coupure non signalée est détectée après 22 secondes.</p>
  {d.report.map((p,i)=><details className="unit" key={i}><summary>{p.name} · {p.online?'En salle':p.times.length?'Hors salle':'Aucune connexion'} · {lengthOf(p.ms)}</summary>
@@ -151,5 +154,6 @@ export default function Classroom({id}){
  {!d.report.length&&<p>Aucun élève inscrit.</p>}
  {d.host&&<button className="btn" onClick={()=>download(d,id)}>Télécharger le relevé CSV</button>}
  </>}
+ <Studio id={id} d={d} tracks={tracks} connected={!error}/>
  </div>
 }

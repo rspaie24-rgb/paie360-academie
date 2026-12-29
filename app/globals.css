@@ -141,3 +141,12 @@ button:disabled{opacity:.55;cursor:default}
 .classroom h2{margin-top:22px}
 .classroom .controls button:hover{background:var(--goldSoft)}
 @media(max-width:600px){.classroom .controls button{padding:9px;font-size:14px}}
+.library,.studio{margin:20px 0}
+.library video,.studio video{display:block;width:100%;max-height:62vh;border:1px solid var(--line);border-radius:12px;background:var(--wash);margin:14px auto}
+.library label,.studio label{display:block;margin:16px 0;overflow-wrap:anywhere}
+.library select,.video-form input:not([type=checkbox]),.library input[type=file],.studio input[type=file]{font:inherit;width:100%;display:block;padding:10px;border:1px solid var(--border);border-radius:8px;margin:6px 0;background:white;min-width:0}
+.library .video-item h3{margin:8px 0 16px}
+.library .unit{overflow-wrap:anywhere}
+.library .filters input{flex:1}
+.studio strong[role=status]{display:inline-block;padding:8px 12px;background:var(--goldSoft);border-radius:8px;margin:4px 0}
+@media(max-width:800px){.header nav{gap:6px 12px}.library .filters input{flex-basis:100%}}

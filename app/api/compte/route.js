@@ -1,5 +1,5 @@
 import {cookies} from 'next/headers'
-import {call,post,session} from '../../backend'
+import {call,post,session,headers} from '../../backend'
 import list from '../../../data/index.json'
 export async function POST(req){
  const out=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store'}})
@@ -28,6 +28,13 @@ export async function POST(req){
    if(!me.ok)return out({},403)
    session(jar,s)
    return out(await me.json())
+ }
+ if(action==='videos'&&token){
+   if(body.op==='prepare'&&!list.some(p=>p.id===body.activity&&p.id!=='veille'))return out({},400)
+   const r=await post('/functions/v1/videos',{...body,token})
+   const data=await r.json()
+   if(r.ok&&body.op==='prepare')data.apikey=headers.apikey
+   return out(data,r.status)
  }
  if(action==='classroom'&&token){
    const r=await post('/functions/v1/classroom',{...body,token})

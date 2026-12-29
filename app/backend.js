@@ -1,5 +1,5 @@
 export const base='https://krfhwpikbjghxhxdrtbh.supabase.co'
-const headers={apikey:'sb_publishable_uh5VYTxXykL5ppBooeVHRg_mJCkGSll','Content-Type':'application/json'}
+export const headers={apikey:'sb_publishable_uh5VYTxXykL5ppBooeVHRg_mJCkGSll','Content-Type':'application/json'}
 export async function post(path,body,token){
  return fetch(base+path,{method:'POST',cache:'no-store',headers:token?{...headers,Authorization:'Bearer '+token}:headers,body:JSON.stringify(body)})
 }

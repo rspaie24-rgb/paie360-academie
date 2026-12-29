@@ -1,4 +1,5 @@
 'use client'
+import {Library} from './videos/library'
 import Watch from './watch'
 
 import {useEffect,useState} from 'react'
@@ -121,6 +122,7 @@ export function Lesson({page:p}){
  {siblings.map(x=><Link aria-current={p.id===x.id?'page':undefined} href={url(x)} key={x.id}>{all?.[x.id]?.done?'✓ ':''}{x.title}</Link>)}</aside>
  <div className="lesson">
  <div className="sub">{p.group}　/　{pos+1} sur {list.length}</div>
+ {p.id!=='veille'&&<Library activity={p.id}/>}
  {p.id==='veille'?<Watch/>:p.body?<div className="material" dangerouslySetInnerHTML={{__html:p.body}}/>:<><h1>{p.title}</h1><p>{p.objective||p.minutes+' min · '+total+' points · objectif 70 %'}</p></>}
  {error&&<p role="alert">Synchronisation impossible. Vérifiez votre connexion avant de poursuivre.</p>}
  {all&&(p.id!=='veille'||'last' in all)&&<section className="practice">
