@@ -106,7 +106,7 @@
       "id": "dsn27",
       "status": "VALIDÉ",
       "item": "DSN P27V01 et NAF 2025",
-      "condition": "Dès le 01/01/2027, indiquer sur le bulletin le nouveau code APE de l’établissement d’emploi selon la NAF 2025. Pour la norme DSN P27V01, suivre le calendrier déclaratif.",
+      "condition": "Dès le 01/01/2027, nouveau code APE de l’établissement sur le bulletin. En DSN P27V01, suppression des rubriques APEN et APET. Dans le bloc S21.G00.85, renseigner l’APE selon la NAF 2025 seulement si le lieu de travail ne dispose pas de SIRET.",
       "sources": [
         {
           "title": "Net-entreprises, journal de maintenance de la norme 2027",
@@ -115,6 +115,10 @@
         {
           "title": "Entreprendre Service Public",
           "url": "https://entreprendre.service-public.gouv.fr/actualites/A19192"
+        },
+        {
+          "title": "Net-entreprises, passage à la NAF 2025 et norme P27V01",
+          "url": "https://www.net-entreprises.fr/nouvelle-nomenclature-naf-a-compter-de-janvier-2027/"
         }
       ],
       "note": "Le passage à la NAF 2025 entraîne une nouvelle attribution des codes APE par l’Insee, y compris pour les établissements dont l’activité reste identique. Vérifier le code attribué à chaque établissement dans Sirene et contrôler sa reprise sur les bulletins."
@@ -123,19 +127,23 @@
       "id": "dac",
       "status": "VALIDÉ",
       "item": "Document d’assurance chômage (DAC) et mise à disposition numérique",
-      "condition": "Dénomination applicable le 23/12/2026. Dès le 01/07/2027, mise à disposition numérique par France Travail à la fin du contrat, sauf cas particuliers, notamment les employeurs hors déclaration de fin de contrat.",
+      "condition": "Dénomination au 23/12/2026. Remettre directement l’attestation au salarié jusqu’au 30/06/2027. Dès le 01/07/2027, France Travail met le document en ligne et l’employeur explique son accès. Remise directe maintenue notamment hors déclaration de fin de contrat ou si les données ne permettent pas cette mise à disposition.",
       "sources": [
         {
           "title": "Décret n°2026-1214 du 21 décembre 2026, DAC",
           "url": "https://www.legifrance.gouv.fr/eli/decret/2026/12/21/TRST2614523D/jo/texte"
+        },
+        {
+          "title": "Service Public Entreprendre, remise de l’attestation France Travail, 29 décembre 2026",
+          "url": "https://entreprendre.service-public.gouv.fr/actualites/A19205"
         }
       ]
     },
     {
       "id": "lfss",
       "status": "À SURVEILLER",
-      "item": "LFSS et PLF 2027 ; PPV, ruptures, fiscalité, cotisations",
-      "condition": "PLFSS et PLF 2027 adoptés définitivement le 18/12/2026. Saisines du Conseil constitutionnel le 21/12. Vérifier les décisions, les lois promulguées et les dates d’effet mesure par mesure avant de modifier la paie.",
+      "item": "LFSS et loi de finances 2027 — PPV, indemnités de rupture, fiscalité et cotisations",
+      "condition": "Lois n° 2026-1331 (sécurité sociale) et n° 2026-1330 (finances) du 30/12/2026 publiées au JO du 31/12 après deux décisions de conformité partielle. Pour les ruptures, l’article 8 prévoit un plafond commun d’exonération de CSG et de cotisations fixé à un PASS. Vérifier les dates d’effet, exceptions et textes d’application avant tout changement en paie.",
       "sources": [
         {
           "title": "Sénat, dossier du PLFSS 2027",
@@ -144,18 +152,30 @@
         {
           "title": "Sénat, dossier du projet de loi de finances pour 2027",
           "url": "https://www.senat.fr/dossier-legislatif/pjlf2027.html"
+        },
+        {
+          "title": "Conseil constitutionnel, décision n° 2026-918 DC du 30 décembre 2026",
+          "url": "https://www.conseil-constitutionnel.fr/decision/2026/2026918DC.htm"
+        },
+        {
+          "title": "Conseil constitutionnel, décision n° 2026-919 DC du 30 décembre 2026",
+          "url": "https://www.conseil-constitutionnel.fr/decision/2026/2026919DC.htm"
         }
       ]
     },
     {
       "id": "rgdu",
       "status": "À SURVEILLER",
-      "item": "RGDU : SMIC de référence, coefficients, conditions 2027",
-      "condition": "Distinguer 2026 ; attendre textes applicables",
+      "item": "RGDU — SMIC de référence, coefficients, épargne salariale et partage de la valeur",
+      "condition": "Article 9 de la LFSS 2027. Le Conseil confirme le principe de prise en compte des sommes versées dans l’année pour l’éligibilité et le coefficient. Vérifier la date d’effet, les modalités par décret et les paramètres 2027. Éviter de compter deux fois la PPV.",
       "sources": [
         {
           "title": "CSS D.241-7, droit publié au 28 décembre 2026",
           "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000055077174"
+        },
+        {
+          "title": "Conseil constitutionnel, décision n° 2026-918 DC du 30 décembre 2026",
+          "url": "https://www.conseil-constitutionnel.fr/decision/2026/2026918DC.htm"
         }
       ]
     },
@@ -187,7 +207,7 @@
       "id": "transition",
       "status": "À SURVEILLER",
       "item": "Format bulletin rénové et éventuel report",
-      "condition": "Texte au 28/12 : transition jusqu’au 01/01/2027 ; revalider tout arrêté modificatif",
+      "condition": "L’article 2 prévoit le modèle dérogatoire jusqu’au 01/01/2027. Vérifier tout arrêté de report avant de prolonger son utilisation.",
       "sources": [
         {
           "title": "Arrêté du 31 janvier 2023, art. 2, modifié en 2025",
@@ -216,6 +236,18 @@
         {
           "title": "Assurance Maladie, déclaration des expositions 2026 en DSN",
           "url": "https://www.ameli.fr/entreprise/actualites/en-janvier-declarez-l-exposition-de-vos-salaries-au-titre-de-l-annee-2026-dans-votre-dsn"
+        }
+      ]
+    },
+    {
+      "id": "agirc-retard-2027",
+      "status": "VALIDÉ",
+      "item": "Agirc-Arrco — majorations de retard de 2,69 % par mois",
+      "condition": "Cotisations de retraite complémentaire versées en retard en 2027. Minimum de 36 € en périodicité mensuelle ou de 108 € en périodicité trimestrielle.",
+      "sources": [
+        {
+          "title": "Agirc-Arrco, circulaire 2026-10-SG-DRJ du 15 décembre 2026",
+          "url": "https://www.agirc-arrco.fr/storage/CirculaireAgircArrco2026-10sg-drj.pdf"
         }
       ]
     }
