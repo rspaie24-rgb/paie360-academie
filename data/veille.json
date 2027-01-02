@@ -164,6 +164,10 @@
         {
           "title": "Conseil constitutionnel, décision n° 2026-919 DC du 30 décembre 2026",
           "url": "https://www.conseil-constitutionnel.fr/decision/2026/2026919DC.htm"
+        },
+        {
+          "title": "Loi n° 2026-1330 du 30 décembre 2026 de finances pour 2027",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055398620"
         }
       ]
     },
@@ -209,13 +213,13 @@
     },
     {
       "id": "transition",
-      "status": "À SURVEILLER",
-      "item": "Format bulletin rénové et éventuel report",
-      "condition": "L’article 2 prévoit le modèle dérogatoire jusqu’au 01/01/2027. Vérifier tout arrêté de report avant de prolonger son utilisation.",
+      "status": "VALIDÉ",
+      "item": "Bulletin de paie rénové — report au 1er janvier 2028",
+      "condition": "Le modèle dérogatoire de l’article 2 de l’arrêté du 31 janvier 2023 reste utilisable pendant toute l’année 2027. Le report concerne la présentation du bulletin. Les autres obligations, notamment le calcul du montant net social et le code APE, suivent leur propre calendrier.",
       "sources": [
         {
-          "title": "Arrêté du 31 janvier 2023, art. 2, modifié en 2025",
-          "url": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000052099966"
+          "title": "Arrêté du 17 décembre 2026 modifiant la date de fin du modèle dérogatoire",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055379396"
         }
       ]
     },
@@ -268,6 +272,18 @@
         {
           "title": "CAVEC, cotisations des salariés en DSN à partir de 2027",
           "url": "https://www.cavec.fr/2026/01/06/la-cavec-entrera-en-dsn-en-2027-pour-les-cotisations-des-salaries/"
+        }
+      ]
+    },
+    {
+      "id": "atmp-tarification-2027",
+      "status": "VALIDÉ",
+      "item": "Cotisations AT/MP — taux net moyen national de 2,20 % en 2027",
+      "condition": "Pour les cotisations dues au titre de 2027, vérifier le taux propre à l’établissement. La moyenne nationale ne remplace pas ce taux. L’annexe 1 fixe les taux collectifs par risque, y compris les règles spécifiques au Bas-Rhin, au Haut-Rhin et à la Moselle.",
+      "sources": [
+        {
+          "title": "Arrêté du 30 décembre 2026 relatif à la tarification des risques AT/MP pour 2027",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055401988"
         }
       ]
     }
